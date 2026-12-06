@@ -377,8 +377,7 @@ export const AIRCRAFT_CONFIG = {
           code: "VYR-FOTO-03",
           title: "Fáze 03 — Kompletace žeber na křídle",
           assetType: "FOTOGRAFIE Z DÍLNY",
-          imageSrc:
-            "${import.meta.env.BASE_URL}photos/07-kridlo-zebra-celek.jpg`,
+          imageSrc:`${import.meta.env.BASE_URL}photos/07-kridlo-zebra-celek.jpg`,
           aspectNote: "4:3",
           description:
             "Osazení pěti žeber podél rozpětí křídla vedle opracovaného trupu.",
