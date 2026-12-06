@@ -62,3 +62,4 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({ asset, onClose }) 
     </div>
   );
 };
+
