@@ -9,19 +9,22 @@ export default {
       colors: {
         paper: '#ffffff',
         surface: {
-          DEFAULT: '#f8fafc',
-          muted: '#f1f5f9',
-          tint: '#eef3f8',
+          DEFAULT: '#f6f8fb',
+          muted: '#edf2f7',
+          tint: '#e7eef6',
         },
         navy: {
-          DEFAULT: '#0b1526',
-          soft: '#1e293b',
+          DEFAULT: '#091426',
+          soft: '#1b2b44',
         },
         steel: {
-          DEFAULT: '#2c4a6b',
-          hover: '#1e3a5f',
-          muted: '#5b7694',
-          light: '#dce5ef',
+          DEFAULT: '#23466e',
+          hover: '#183454',
+          muted: '#526f91',
+          light: '#d8e3ef',
+        },
+        datum: {
+          DEFAULT: '#c8372d',
         },
         rule: {
           DEFAULT: '#cbd5e1',

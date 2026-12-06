@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
   html {
     scroll-behavior: smooth;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -10,7 +14,7 @@
 
   body {
     background-color: #ffffff;
-    color: #0b1526;
+    color: #091426;
     font-family: 'Barlow', system-ui, -apple-system, sans-serif;
   }
 
@@ -23,21 +27,30 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle engineering grid background for CAD & drawing frames */
+/* Subtle engineering grid background for CAD & technical drawing frames */
 .tech-grid-bg {
-  background-color: #f8fafc;
+  background-color: #f6f8fb;
   background-image:
-    linear-gradient(to right, rgba(44, 74, 107, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(44, 74, 107, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(35, 70, 110, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 70, 110, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .tech-grid-fine {
   background-color: #ffffff;
   background-image:
-    linear-gradient(to right, rgba(44, 74, 107, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(44, 74, 107, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(35, 70, 110, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(35, 70, 110, 0.05) 1px, transparent 1px);
   background-size: 16px 16px;
+}
+
+/* Interactive tactile press & hover gating */
+.btn-util {
+  transition: background-color 160ms var(--ease-out-ui), color 160ms var(--ease-out-ui), border-color 160ms var(--ease-out-ui), transform 140ms var(--ease-out-ui);
+}
+
+.btn-util:active {
+  transform: scale(0.98);
 }
 
 /* Crisp utilitarian scrollbar */
@@ -46,18 +59,18 @@
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #edf2f7;
 }
 ::-webkit-scrollbar-thumb {
   background: #94a3b8;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2c4a6b;
+  background: #23466e;
 }
 
 /* Focus outline for keyboard accessibility */
 :focus-visible {
-  outline: 2px solid #2c4a6b;
+  outline: 2px solid #23466e;
   outline-offset: 2px;
 }
 

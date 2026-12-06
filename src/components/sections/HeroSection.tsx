@@ -14,18 +14,19 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="overview"
-      className="pt-8 sm:pt-12 pb-16 border-b border-rule bg-white"
+      className="pt-8 sm:pt-10 pb-14 border-b border-rule bg-white"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Metadata Grid Strip */}
-        <div className="border border-rule bg-surface grid grid-cols-1 md:grid-cols-12 mb-8">
-          <div className="md:col-span-5 p-6 sm:p-8 border-b md:border-b-0 md:border-r border-rule flex flex-col justify-between">
+        {/* Top Engineering Split Frame */}
+        <div className="border border-rule bg-surface grid grid-cols-1 lg:grid-cols-12 mb-6">
+          <div className="lg:col-span-5 p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-rule flex flex-col justify-between bg-white">
             <div>
-              <div className="font-mono text-xs font-semibold text-steel tracking-wider uppercase mb-3">
-                01 // {hero.eyebrow}
+              <div className="flex items-center justify-between gap-2 pb-3 mb-5 border-b border-rule-subtle font-mono text-xs text-steel">
+                <span className="font-semibold tracking-wider">01 // {hero.documentCode}</span>
+                <span className="text-datum font-semibold">SI METRIKA</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl font-bold text-navy tracking-tight uppercase leading-[1.05]">
+              <h1 className="text-4xl sm:text-5xl font-bold text-navy tracking-tight uppercase leading-[1.04]">
                 {hero.headline}
               </h1>
 
@@ -45,16 +46,16 @@ export const HeroSection: React.FC = () => {
               <button
                 type="button"
                 onClick={scrollToSpecs}
-                className="px-4 py-2 bg-navy text-white font-mono text-xs uppercase tracking-wider hover:bg-steel transition-colors flex items-center gap-1.5"
+                className="btn-util px-4 py-2 bg-navy text-white font-mono text-xs uppercase tracking-wider hover:bg-steel flex items-center gap-1.5"
               >
-                <span>Spec Table (03)</span>
+                <span>Technické parametry (03)</span>
                 <ArrowDownRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
 
           {/* Right: Interactive 3D Aircraft Viewer */}
-          <div className="md:col-span-7 bg-white p-0">
+          <div className="lg:col-span-7 bg-white p-0">
             <AircraftViewer />
           </div>
         </div>
@@ -63,7 +64,7 @@ export const HeroSection: React.FC = () => {
         <div className="border border-rule bg-white">
           <div className="px-4 py-2 border-b border-rule bg-surface flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
             <span className="font-semibold text-navy uppercase tracking-wider">
-              KEY SPECIFICATIONS SUMMARY
+              STRUČNÝ PŘEHLED KLÍČOVÝCH PARAMETRŮ
             </span>
             <span className="text-steel">
               {hero.viewerNote}

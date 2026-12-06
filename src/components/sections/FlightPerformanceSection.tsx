@@ -12,7 +12,7 @@ export const FlightPerformanceSection: React.FC = () => {
           sectionNumber={flightPerformance.sectionNumber}
           title={flightPerformance.title}
           subtitle={flightPerformance.subtitle}
-          rightTag="FLIGHT TEST LOG // PENDING"
+          rightTag="LETOVÝ DENÍK // ČEKÁ NA ZÁLET"
         />
 
         {/* Performance KPI Grid */}
@@ -48,7 +48,7 @@ export const FlightPerformanceSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 border border-rule divide-y lg:divide-y-0 lg:divide-x divide-rule bg-white">
           <div className="p-6">
             <div className="font-mono text-xs font-bold text-steel uppercase tracking-wider mb-2">
-              TESTING METHODOLOGY
+              METODIKA TESTOVÁNÍ
             </div>
             <p className="text-sm text-slate-700 leading-relaxed">
               {flightPerformance.testingMethodology}
@@ -56,7 +56,7 @@ export const FlightPerformanceSection: React.FC = () => {
           </div>
           <div className="p-6">
             <div className="font-mono text-xs font-bold text-steel uppercase tracking-wider mb-2">
-              TEST RESULTS SUMMARY
+              SHRNUTÍ VÝSLEDKŮ ZKOUŠEK
             </div>
             <p className="text-sm text-slate-700 leading-relaxed">
               {flightPerformance.testResultsSummary}
@@ -64,7 +64,7 @@ export const FlightPerformanceSection: React.FC = () => {
           </div>
           <div className="p-6 bg-surface-tint/60">
             <div className="font-mono text-xs font-bold text-navy uppercase tracking-wider mb-2">
-              UNIVERSITY COMPETITION EVALUATION
+              VYHODNOCENÍ UNIVERZITNÍ SOUTĚŽE
             </div>
             <p className="text-sm text-slate-700 leading-relaxed">
               {flightPerformance.competitionEvaluation}
@@ -75,7 +75,7 @@ export const FlightPerformanceSection: React.FC = () => {
         {/* Structured Flight Test Log Table */}
         <div className="border border-rule bg-white overflow-x-auto">
           <div className="px-4 py-2.5 border-b border-rule bg-surface font-mono text-xs font-bold text-navy uppercase tracking-wider">
-            FLIGHT TRIAL DATA LOG (TEMPLATE)
+            ZÁZNAMOVÝ LIST LETOVÝCH POKUSŮ (ŠABLONA)
           </div>
           <table className="w-full text-left border-collapse min-w-[700px]">
             <thead>

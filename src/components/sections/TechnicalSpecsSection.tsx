@@ -20,11 +20,11 @@ export const TechnicalSpecsSection: React.FC = () => {
           <table className="w-full text-left border-collapse min-w-[680px]">
             <thead>
               <tr className="border-b border-rule bg-surface-tint font-mono text-[11px] font-bold text-navy uppercase tracking-wider">
-                <th className="py-3 px-4 border-r border-rule w-28">REF CODE</th>
-                <th className="py-3 px-4 border-r border-rule w-64">PARAMETER</th>
-                <th className="py-3 px-4 border-r border-rule w-44">VALUE</th>
-                <th className="py-3 px-4 border-r border-rule w-32">UNIT</th>
-                <th className="py-3 px-4">ENGINEERING NOTES</th>
+                <th className="py-3 px-4 border-r border-rule w-28">KÓD</th>
+                <th className="py-3 px-4 border-r border-rule w-64">PARAMETR</th>
+                <th className="py-3 px-4 border-r border-rule w-52">HODNOTA</th>
+                <th className="py-3 px-4 border-r border-rule w-32">JEDNOTKA</th>
+                <th className="py-3 px-4">TECHNICKÁ POZNÁMKA</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-rule text-sm">

@@ -1,11 +1,11 @@
 /**
- * CENTRALIZED AIRCRAFT SPECIFICATION & PROJECT CONFIGURATION
+ * CENTRALIZOVANÁ KONFIGURACE A TECHNICKÁ DATA LETOUNU BERNOULLI
  * -----------------------------------------------------------------------------
- * Edit this file to update all text, dimensions, materials, manufacturing steps,
- * flight test data, and commercial figures across the entire application.
+ * Všechny texty, metrické parametry, materiály, kroky výroby, letové testy,
+ * fotografie z dílny a obchodní údaje jsou soustředěny v tomto souboru.
  *
- * All currently unfinalized engineering data uses explicit "TBD" or
- * "To be determined" placeholders.
+ * Neuzavřené technické parametry jsou označeny zástupnými hodnotami „TBD“
+ * nebo „Bude upřesněno“.
  */
 
 export interface SpecRow {
@@ -32,11 +32,18 @@ export interface MaterialComponentRow {
   keyProperties: string;
 }
 
-export interface PlaceholderMediaSlot {
+export interface MediaAssetSlot {
   id: string;
   code: string;
   title: string;
-  assetType: 'CAD DRAWING' | 'COMPONENT PHOTO' | 'WORKSHOP PHOTO' | 'SKETCH' | 'RENDER' | 'FINISHED PHOTO';
+  assetType:
+    | 'FOTOGRAFIE Z DÍLNY'
+    | 'FOTOGRAFIE KOMPONENTU'
+    | 'CAD VÝKRES'
+    | 'NÁČRT'
+    | 'RENDER'
+    | 'FINÁLNÍ FOTOGRAFIE';
+  imageSrc?: string;
   aspectNote: string;
   description: string;
 }
@@ -48,7 +55,7 @@ export interface ManufacturingStepItem {
   summary: string;
   toolingAndEquipment: string;
   toleranceTarget: string;
-  placeholderMedia: PlaceholderMediaSlot;
+  media: MediaAssetSlot;
 }
 
 export interface FlightMetricItem {
@@ -68,303 +75,325 @@ export interface CommercialField {
 
 export const AIRCRAFT_CONFIG = {
   meta: {
-    projectCode: 'VZL-1',
-    aircraftName: 'PROJECT VZL-1 [NAME TBD]',
-    modelDesignation: 'MOD-00 // REV 0.1',
-    institution: 'University Aerospace Engineering Project',
-    documentStatus: 'PRELIMINARY DEVELOPMENT SPECIFICATION',
-    lastUpdated: 'TBD',
-    viewerModelPath: null as string | null, // Set to e.g. '/models/aircraft.glb' once final 3D CAD export is ready
+    projectCode: 'BERNOULLI',
+    aircraftName: 'BERNOULLI',
+    modelDesignation: 'VZL-1 // REV 0.1',
+    institution: 'Univerzitní letecký inženýrský projekt',
+    documentStatus: 'PŘEDBĚŽNÁ VÝVOJOVÁ DOKUMENTACE',
+    lastUpdated: 'Bude upřesněno',
+    viewerModelPath: null as string | null, // Po exportu finálního modelu zadejte např. '/models/bernoulli.glb'
   },
 
   navigation: [
-    { id: 'overview', num: '01', label: 'Overview' },
-    { id: 'concept', num: '02', label: 'Design Concept' },
-    { id: 'specifications', num: '03', label: 'Specifications' },
-    { id: 'materials', num: '04', label: 'Materials' },
-    { id: 'manufacturing', num: '05', label: 'Manufacturing' },
-    { id: 'visualization', num: '06', label: 'Visualization' },
-    { id: 'performance', num: '07', label: 'Performance' },
-    { id: 'commercial', num: '08', label: 'Commercial' },
+    { id: 'overview', num: '01', label: 'Přehled' },
+    { id: 'concept', num: '02', label: 'Koncept' },
+    { id: 'specifications', num: '03', label: 'Specifikace' },
+    { id: 'materials', num: '04', label: 'Materiály' },
+    { id: 'manufacturing', num: '05', label: 'Výroba' },
+    { id: 'visualization', num: '06', label: 'Vizualizace' },
+    { id: 'performance', num: '07', label: 'Výkony' },
+    { id: 'commercial', num: '08', label: 'Produkt' },
   ],
 
   hero: {
-    eyebrow: 'DOC // VZL-1-SPEC-001',
-    headline: 'PROJECT VZL-1',
-    subDesignation: 'Model Designation: TBD // In Development',
+    documentCode: 'DOK // BERNOULLI-SPEC-001',
+    headline: 'BERNOULLI',
+    subDesignation: 'Modelové označení: TBD // Ve vývoji',
     introduction:
-      'Student-designed aircraft engineering platform currently in preliminary development for the university flight competition and product engineering evaluation. Final airframe geometry, material selection, structural sizing, and flight performance metrics are to be determined.',
+      'Studentský bezmotorový letoun navržený pro univerzitní leteckou soutěž a prezentaci konstrukční metodiky. Finální geometrie draku, skladba materiálů, hmotnostní bilance a letové výkony jsou předmětem probíhajícího vývoje a budou upřesněny po dokončení prototypu.',
     quickOverview: [
-      { label: 'CLASSIFICATION', value: 'TBD' },
-      { label: 'WINGSPAN', value: 'TBD' },
-      { label: 'EMPTY WEIGHT', value: 'TBD' },
-      { label: 'PROPULSION', value: 'TBD' },
-      { label: 'DEV STAGE', value: 'CONCEPT / PRE-TEST' },
+      { label: 'KATEGORIE', value: 'TBD' },
+      { label: 'ROZPĚTÍ KŘÍDEL', value: 'TBD mm' },
+      { label: 'HMOTNOST', value: 'TBD g' },
+      { label: 'POHON', value: 'TBD' },
+      { label: 'STAV VÝVOJE', value: 'PROTOTYP / DÍLNA' },
     ],
     viewerNote:
-      'Temporary parametric reference geometry active. Architecture supports direct drop-in replacement with final .GLB / .GLTF CAD export.',
+      'Aktivní dočasná referenční geometrie. Struktura prohlížeče umožňuje přímé nahrazení finálním souborem .GLB / .GLTF.',
   },
 
   designConcept: {
     sectionNumber: '02',
-    title: 'Design Concept',
-    subtitle: 'Foundational mission requirements, aerodynamic architecture, and engineering rationale.',
+    title: 'Koncept návrhu',
+    subtitle: 'Základní účel projektu, aerodynamická koncepce a zdůvodnění konstrukčních voleb.',
     blocks: [
       {
-        code: 'DC-01',
-        title: 'Aircraft Type & Classification',
-        value: 'To be determined',
+        code: 'KN-01',
+        title: 'Typ a klasifikace letounu',
+        value: 'Bude upřesněno',
         description:
-          'Final airframe configuration (wing placement, empennage layout, and competition class) is pending trade-off analysis and preliminary sizing.',
+          'Přesná soutěžní kategorie a konfigurace draku (uspořádání nosné plochy a ocasních ploch) budou uzavřeny po dokončení srovnávací analýzy.',
       },
       {
-        code: 'DC-02',
-        title: 'Purpose & Intended Application',
-        value: 'University Flight Competition & Product Concept',
+        code: 'KN-02',
+        title: 'Účel a zamýšlené použití',
+        value: 'Univerzitní letecká soutěž a produktový koncept',
         description:
-          'Designed to satisfy university aerodynamic engineering competition criteria while establishing a repeatable, manufacturable product baseline.',
+          'Návrh cílí na splnění pravidel univerzitní letové soutěže při současném ověření opakovatelné dílenské vyrobitelnosti pro potenciální výukové či hobby nasazení.',
       },
       {
-        code: 'DC-03',
-        title: 'Explanation of Design Choices',
-        value: 'To be determined',
+        code: 'KN-03',
+        title: 'Zdůvodnění konstrukčních voleb',
+        value: 'Bude upřesněno',
         description:
-          'Detailed rationale governing fuselage cross-section, wing planform geometry, tail volume coefficients, and assembly tolerances will be documented upon design freeze.',
+          'Podrobná argumentace pro volbu profilu křídla, štíhlosti, tvaru trupu, ramene ocasních ploch a způsobu spojení dílů bude doplněna po zmrazení návrhu.',
       },
       {
-        code: 'DC-04',
-        title: 'Aerodynamic Characteristics & Principles',
-        value: 'To be determined',
+        code: 'KN-04',
+        title: 'Aerodynamické vlastnosti a principy',
+        value: 'Bude upřesněno',
         description:
-          'Operating Reynolds number regime, airfoil selection, lift-to-drag polar targets, and static/dynamic stability margins remain under evaluation.',
+          'Provozní Reynoldsovo číslo, cílová klouzavost (L/D), polára křídla a rezervy statické i dynamické stability jsou předmětem výpočtů a zkoušek.',
       },
       {
-        code: 'DC-05',
-        title: 'Key Design Features & Advantages',
-        value: 'To be determined',
+        code: 'KN-05',
+        title: 'Klíčové konstrukční prvky a výhody',
+        value: 'Bude upřesněno',
         description:
-          'Primary structural and aerodynamic differentiators (e.g., modularity, maintainability, center-of-gravity adjustability, and field repairability) are pending prototype testing.',
+          'Hlavní funkční přednosti návrhu (např. žebrovaná konstrukce křídla, dovážení přídě, snadná opravitelnost v terénu a přesnost lícování) budou ověřeny na zkušebním kusu.',
       },
     ] as ConceptBlock[],
   },
 
   technicalSpecifications: {
     sectionNumber: '03',
-    title: 'Technical Specifications',
-    subtitle: 'Master dimensional, mass, structural, and aerodynamic specification schedule.',
-    statusNotice: 'STATUS: PRELIMINARY // ALL UNFINALIZED FIGURES MARKED TBD',
+    title: 'Technické specifikace',
+    subtitle: 'Přehled základních rozměrových, hmotnostních a výkonových parametrů v metrické soustavě SI.',
+    statusNotice: 'STAV: PŘEDBĚŽNÉ ÚDAJE // NEUZAVŘENÉ HODNOTY OZNAČENY TBD',
     rows: [
       {
         code: 'SPEC-01',
-        parameter: 'Aircraft Type',
+        parameter: 'Typ letounu',
         value: 'TBD',
         unit: '—',
-        notes: 'Classification and configuration pending preliminary design review.',
+        notes: 'Klasifikace a uspořádání draku budou stanoveny po finální kontrole návrhu.',
       },
       {
         code: 'SPEC-02',
-        parameter: 'Wingspan',
+        parameter: 'Rozpětí křídel',
         value: 'TBD',
-        unit: 'mm / in',
-        notes: 'Tip-to-tip projected span to be determined after aspect ratio optimization.',
+        unit: 'mm',
+        notes: 'Celkové rozpětí od konce po konec křídla po optimalizaci štíhlosti.',
       },
       {
         code: 'SPEC-03',
-        parameter: 'Overall Length',
+        parameter: 'Celková délka',
         value: 'TBD',
-        unit: 'mm / in',
-        notes: 'Nose tip to trailing edge of empennage; pending tail moment arm sizing.',
+        unit: 'mm',
+        notes: 'Vzdálenost od špičky přídě po odtokovou hranu ocasních ploch.',
       },
       {
         code: 'SPEC-04',
-        parameter: 'Overall Height',
+        parameter: 'Celková výška',
         value: 'TBD',
-        unit: 'mm / in',
-        notes: 'Static ground attitude from lowest fuselage point to vertical stabilizer tip.',
+        unit: 'mm',
+        notes: 'Výška od spodního obrysu trupu po vrchol svislé ocasní plochy.',
       },
       {
         code: 'SPEC-05',
-        parameter: 'Weight (Gross Mass)',
+        parameter: 'Hmotnost',
         value: 'TBD',
-        unit: 'g / oz',
-        notes: 'Target airframe mass including structural adhesives and required trim ballast.',
+        unit: 'g',
+        notes: 'Cílová vzletová hmotnost draku včetně lepidel a případné dovažovací zátěže.',
       },
       {
         code: 'SPEC-06',
-        parameter: 'Wing Area',
+        parameter: 'Nosná plocha křídla',
         value: 'TBD',
         unit: 'cm² / dm²',
-        notes: 'Reference planform area governing nominal wing loading.',
+        notes: 'Referenční půdorysná plocha určující plošné zatížení křídla.',
       },
       {
         code: 'SPEC-07',
-        parameter: 'Construction Material',
-        value: 'TBD',
+        parameter: 'Konstrukční materiál',
+        value: 'Bude upřesněno (rozpracováno: balza / překližka)',
         unit: '—',
-        notes: 'Primary airframe material system pending structural weight-stiffness trade study.',
+        notes: 'Finální specifikace tlouštěk balzových prkének, žeber a lepidel bude potvrzena.',
       },
       {
         code: 'SPEC-08',
-        parameter: 'Propulsion System',
-        value: 'TBD (If applicable)',
+        parameter: 'Pohonný systém',
+        value: 'TBD (pokud je relevantní)',
         unit: '—',
-        notes: 'To be determined whether unpowered hand/catapult launch or powered configuration.',
+        notes: 'Bude upřesněno, zda půjde o čistě bezmotorový hod/katapult nebo poháněnou variantu.',
       },
       {
         code: 'SPEC-09',
-        parameter: 'Expected Flight Characteristics',
+        parameter: 'Očekávané letové vlastnosti',
         value: 'TBD',
         unit: '—',
-        notes: 'Target glide ratio (L/D), sink rate, and nominal cruise airspeed to be established.',
+        notes: 'Očekávaná klouzavost (L/D), opadání (m/s) a pádová rychlost budou stanoveny.',
       },
     ] as SpecRow[],
   },
 
   materialsAndConstruction: {
     sectionNumber: '04',
-    title: 'Materials & Construction',
-    subtitle: 'Component material allocation, structural assembly methods, and mechanical rationale.',
+    title: 'Materiály a konstrukce',
+    subtitle: 'Rozdělení materiálů podle konstrukčních celků, technologické postupy a fotodokumentace z dílny.',
     components: [
       {
         componentId: 'MAT-01',
-        componentName: 'Main Wing Assembly',
-        material: 'TBD',
-        selectionRationale: 'To be determined based on stiffness-to-weight requirements and airfoil shaping accuracy.',
-        structuralMethod: 'TBD (e.g., solid profiled, ribbed, or composite skin)',
-        keyProperties: 'Density: TBD | Bending Stiffness: TBD',
+        componentName: 'Křídlo (nosná plocha)',
+        material: 'Balzové přířezy / žebra (finální specifikace TBD)',
+        selectionRationale: 'Bude upřesněno — volba nízké objemové hmotnosti při zachování ohybové tuhosti křídla.',
+        structuralMethod: 'Žebrovaná konstrukce na spodním potahu (viz fotodokumentace z dílny)',
+        keyProperties: 'Hustota: TBD | Tloušťka prkénka: TBD mm',
       },
       {
         componentId: 'MAT-02',
-        componentName: 'Fuselage & Nose Structure',
-        material: 'TBD',
-        selectionRationale: 'To be determined based on impact absorption and tail boom torsional rigidity.',
-        structuralMethod: 'TBD',
-        keyProperties: 'Impact Resistance: TBD | Mass Budget: TBD',
+        componentName: 'Trup a příďová část',
+        material: 'Balza / dřevěné kolíky (finální specifikace TBD)',
+        selectionRationale: 'Bude upřesněno — odolnost přídě při dopadu a tvarová stálost ocasního nosníku.',
+        structuralMethod: 'Tvarovaný profilový trup s kolíkovanými/lepenými spoji',
+        keyProperties: 'Tuhost nosníku: TBD | Hmotnost trupu: TBD g',
       },
       {
         componentId: 'MAT-03',
-        componentName: 'Empennage (Horizontal & Vertical Tail)',
-        material: 'TBD',
-        selectionRationale: 'To be determined; prioritizing minimal aft mass to maintain forward CG margin.',
-        structuralMethod: 'TBD',
-        keyProperties: 'Warp Resistance: TBD | Thickness: TBD',
+        componentName: 'Ocasní plochy (VOP a SOP)',
+        material: 'Balzové desky (finální specifikace TBD)',
+        selectionRationale: 'Bude upřesněno — minimalizace hmotnosti za těžištěm pro udržení podélné stability.',
+        structuralMethod: 'Rovinné / profilované deskové plochy lícované k trupu',
+        keyProperties: 'Odolnost proti kroucení: TBD | Tloušťka: TBD mm',
       },
       {
         componentId: 'MAT-04',
-        componentName: 'Joining, Adhesives & Fasteners',
-        material: 'TBD',
-        selectionRationale: 'To be determined based on cure time, joint shear strength, and field repairability.',
-        structuralMethod: 'TBD',
-        keyProperties: 'Cure Window: TBD | Joint Mass: TBD',
+        componentName: 'Spojovací materiál a lepidla',
+        material: 'Disperzní lepidlo na dřevo / TBD',
+        selectionRationale: 'Bude upřesněno — poměr pevnosti spoje, pružnosti při přistání a hmotnostního přírůstku.',
+        structuralMethod: 'Bude upřesněno',
+        keyProperties: 'Doba vytvrzení: TBD | Přírůstek hmotnosti: TBD g',
       },
     ] as MaterialComponentRow[],
     structuralNotes: {
-      designMethod: 'To be determined — structural load paths, spar placement, and joint reinforcement will be defined once primary materials are locked.',
-      advantagesSummary: 'To be determined — comparative mass, cost, and sustainability metrics will be populated after material coupon testing.',
+      designMethod:
+        'Konstrukční řešení draku kombinuje tvarovaný trup a žebrovanou strukturu křídla pro přenos ohybového zatížení. Přesné dimenzování nosníků, úhel vzepětí a vyztužení spojů budou uzavřeny po vyhodnocení prototypu.',
+      advantagesSummary:
+        'Podrobné porovnání tuhosti vůči hmotnosti, nákladů na materiál a ekologické odbouratelnosti bude doplněno po finálním vážení dílů.',
     },
-    mediaPlaceholders: [
+    mediaAssets: [
       {
         id: 'mat-photo-1',
-        code: 'FIG 04-A',
-        title: 'Component Material Specimen Photograph',
-        assetType: 'COMPONENT PHOTO',
-        aspectNote: '16:10 // HIGH-RES MACRO',
-        description: 'Placeholder for photograph showing selected raw structural materials and cross-sectional grain/layup.',
+        code: 'FOTO 04-A',
+        title: 'Výchozí balzové přířezy, lišty a překližková deska',
+        assetType: 'FOTOGRAFIE Z DÍLNY',
+        imageSrc: '/photos/01-material-balsa.jpg',
+        aspectNote: 'DÍLNA // PŘÍPRAVA POLOTOVARŮ',
+        description: 'Zásobní balzová prkénka, nosníkové lišty a deska připravená k rozměření a řezání.',
+      },
+      {
+        id: 'mat-photo-2',
+        code: 'FOTO 04-B',
+        title: 'Žebrovaná konstrukce křídla při lepení',
+        assetType: 'FOTOGRAFIE KOMPONENTU',
+        imageSrc: '/photos/06-lepeni-zeber.jpg',
+        aspectNote: 'DÍLNA // KONSTRUKCE KŘÍDLA',
+        description: 'Detail ručního ustavení a lepení balzových žeber na spodní plochu křídla.',
       },
       {
         id: 'mat-drawing-1',
-        code: 'DWG 04-B',
-        title: 'Structural Cross-Section & Joint Drawing',
-        assetType: 'CAD DRAWING',
-        aspectNote: '16:10 // VECTOR ORTHOGRAPHIC',
-        description: 'Placeholder for technical drawing illustrating wing saddle interface, internal spars, and adhesive fillets.',
+        code: 'VÝKR 04-C',
+        title: 'Technický řez konstrukcí a spoji',
+        assetType: 'CAD VÝKRES',
+        aspectNote: '16:10 // VEKTOROVÝ ŘEZ (TBD)',
+        description: 'Zástupný prostor pro finální CAD výkres uložení křídla, sedla a vnitřní struktury.',
       },
-    ] as PlaceholderMediaSlot[],
+    ] as MediaAssetSlot[],
   },
 
   manufacturingProcess: {
     sectionNumber: '05',
-    title: 'Manufacturing Process',
-    subtitle: 'Structured fabrication sequence from raw material preparation to final assembly and inspection.',
+    title: 'Výrobní postup',
+    subtitle: 'Strukturovaný sled technologických operací od přípravy polotovarů po finální kompletaci.',
     steps: [
       {
         stepNumber: '01',
-        title: 'Material Selection & Blank Preparation',
-        status: 'TBD',
-        summary: 'To be determined — grading, moisture/dimension verification, and rough blank cutting according to master templates.',
-        toolingAndEquipment: 'TBD',
-        toleranceTarget: 'TBD',
-        placeholderMedia: {
+        title: 'Výběr materiálu a příprava polotovarů',
+        status: 'PROTOTYP',
+        summary:
+          'Kontrola kvality balzových prkének, třídění podle hustoty a rozměření základních dílů trupu, křídla a ocasních ploch podle šablon.',
+        toolingAndEquipment: 'Posuvné měřítko, svinovací metr, modelářská pila',
+        toleranceTarget: 'TBD mm',
+        media: {
           id: 'mfg-1',
-          code: 'MFG-IMG-01',
-          title: 'Stage 01 — Blank Preparation & Templates',
-          assetType: 'WORKSHOP PHOTO',
+          code: 'VYR-FOTO-01',
+          title: 'Fáze 01 — Rozměřování polotovarů posuvným měřítkem',
+          assetType: 'FOTOGRAFIE Z DÍLNY',
+          imageSrc: '/photos/02-mereni-posuvkou.jpg',
           aspectNote: '4:3',
-          description: 'Placeholder for workshop photograph or template layout sketch.',
+          description: 'Měření a rýsování rozměrů na balzové desky v dílně.',
         },
       },
       {
         stepNumber: '02',
-        title: 'Wing Profiling & Airfoil Shaping',
-        status: 'TBD',
-        summary: 'To be determined — forming aerodynamic camber, leading edge radius, and trailing edge taper.',
-        toolingAndEquipment: 'TBD',
-        toleranceTarget: 'TBD',
-        placeholderMedia: {
+        title: 'Tvarování a broušení trupu',
+        status: 'PROTOTYP',
+        summary:
+          'Vyřezání bočního profilu trupu, zúžení zadního ocasního nosníku a opracování aerodynamického tvaru přídě.',
+        toolingAndEquipment: 'Ruční pila, brusný kotouč, brusný papír, ochranné brýle',
+        toleranceTarget: 'TBD mm',
+        media: {
           id: 'mfg-2',
-          code: 'MFG-DWG-02',
-          title: 'Stage 02 — Airfoil Jig & Shaping Sketch',
-          assetType: 'SKETCH',
+          code: 'VYR-FOTO-02',
+          title: 'Fáze 02 — Opracování a broušení přídě trupu',
+          assetType: 'FOTOGRAFIE Z DÍLNY',
+          imageSrc: '/photos/05-brouseni-prid.jpg',
           aspectNote: '4:3',
-          description: 'Placeholder for airfoil sanding jig CAD drawing or workshop photo.',
+          description: 'Tvarování a zaoblení přídě trupu s důrazem na plynulý obtok.',
         },
       },
       {
         stepNumber: '03',
-        title: 'Fuselage & Tail Component Fabrication',
-        status: 'TBD',
-        summary: 'To be determined — shaping fuselage pod/boom geometry, stabilizer slots, and nose reinforcement.',
-        toolingAndEquipment: 'TBD',
-        toleranceTarget: 'TBD',
-        placeholderMedia: {
+        title: 'Sestavení žebrovaného křídla',
+        status: 'PROTOTYP',
+        summary:
+          'Nalepení profilovaných balzových žeber v pravidelných roztečích na potahovou desku a příprava středového styku.',
+        toolingAndEquipment: 'Disperzní lepidlo na dřevo, úhelník, metr',
+        toleranceTarget: 'TBD mm',
+        media: {
           id: 'mfg-3',
-          code: 'MFG-CAD-03',
-          title: 'Stage 03 — Fuselage Fabrication CAD',
-          assetType: 'CAD DRAWING',
+          code: 'VYR-FOTO-03',
+          title: 'Fáze 03 — Kompletace žeber na křídle',
+          assetType: 'FOTOGRAFIE Z DÍLNY',
+          imageSrc: '/photos/07-kridlo-zebra-celek.jpg',
           aspectNote: '4:3',
-          description: 'Placeholder for fuselage machining drawing or caliper QC photograph.',
+          description: 'Osazení pěti žeber podél rozpětí křídla vedle opracovaného trupu.',
         },
       },
       {
         stepNumber: '04',
-        title: 'Sub-Assembly Alignment & Bonding',
-        status: 'TBD',
-        summary: 'To be determined — fixture-aligned assembly of wing dihedral, wing incidence, and empennage perpendicularity.',
-        toolingAndEquipment: 'TBD',
-        toleranceTarget: 'TBD',
-        placeholderMedia: {
+        title: 'Broušení náběžné hrany a lícování draku',
+        status: 'PROTOTYP',
+        summary:
+          'Uchycení křídla do dílenského svěráku s přípravkem, ruční zaoblení náběžné hrany a kontrola kolmosti ocasních ploch vůči křídlu.',
+        toolingAndEquipment: 'Dílenský svěrák, vodicí hranol, brusný papír',
+        toleranceTarget: 'TBD° / TBD mm',
+        media: {
           id: 'mfg-4',
-          code: 'MFG-IMG-04',
-          title: 'Stage 04 — Alignment Fixture Assembly',
-          assetType: 'WORKSHOP PHOTO',
+          code: 'VYR-FOTO-04',
+          title: 'Fáze 04 — Broušení náběžné hrany křídla',
+          assetType: 'FOTOGRAFIE Z DÍLNY',
+          imageSrc: '/photos/08-brouseni-nabezka.jpg',
           aspectNote: '4:3',
-          description: 'Placeholder for assembly jig photograph showing incidence and dihedral alignment.',
+          description: 'Ruční dobrušování profilu náběžné hrany v dílenském svěráku.',
         },
       },
       {
         stepNumber: '05',
-        title: 'Surface Finishing, Ballast & Quality Control',
-        status: 'TBD',
-        summary: 'To be determined — surface sealing, center-of-gravity balancing, mass inspection, and competition readiness sign-off.',
-        toolingAndEquipment: 'TBD',
-        toleranceTarget: 'TBD',
-        placeholderMedia: {
+        title: 'Finální montáž, dovážení a výstupní kontrola',
+        status: 'BUDE UPŘESNĚNO',
+        summary:
+          'Finální slepení celku, povrchová úprava, nastavení těžiště (CG) a kontrola hmotnosti i geometrické souososti před záletem.',
+        toolingAndEquipment: 'Upínací svěrák, váha, měrka těžiště (TBD)',
+        toleranceTarget: 'CG: TBD mm',
+        media: {
           id: 'mfg-5',
-          code: 'MFG-IMG-05',
-          title: 'Stage 05 — Final CG Balance & QC Check',
-          assetType: 'WORKSHOP PHOTO',
+          code: 'VYR-FOTO-05',
+          title: 'Fáze 05 — Zkušební sestavení křídla a ocasu na trupu',
+          assetType: 'FOTOGRAFIE Z DÍLNY',
+          imageSrc: '/photos/09-sestava-sverak.jpg',
           aspectNote: '4:3',
-          description: 'Placeholder for final inspection checklist and CG balance rig photograph.',
+          description: 'Kontrola vzájemného ustavení trupu, křídla a ocasních ploch.',
         },
       },
     ] as ManufacturingStepItem[],
@@ -372,153 +401,156 @@ export const AIRCRAFT_CONFIG = {
 
   designAndVisualization: {
     sectionNumber: '06',
-    title: 'Design & Visualization',
-    subtitle: 'Three-view orthographic technical drawings, dimensional envelopes, and finished product visual slots.',
+    title: 'Design a vizualizace',
+    subtitle: 'Třípohledové ortogonální technické výkresy, detailní pohledy na díly a dokumentace prototypu.',
     appearanceNotes:
-      'Overall external aesthetic, surface finish, and high-visibility markings are to be determined. Visual documentation below reflects placeholder orthographic projections pending final CAD release.',
+      'Celkové barevné schéma, povrchová úprava a finální grafické značení modelu Bernoulli jsou ve fázi řešení. Ortogonální projekce níže slouží jako referenční schéma do uzavření rozměrů.',
     orthographicDimensions: {
-      wingspan: 'B = TBD',
-      length: 'L = TBD',
-      height: 'H = TBD',
-      wingChord: 'C = TBD',
-      tailSpan: 'Bt = TBD',
-      cgDatum: 'CG = TBD',
+      wingspan: 'B = TBD mm',
+      length: 'L = TBD mm',
+      height: 'H = TBD mm',
+      wingChord: 'c = TBD mm',
+      tailSpan: 'Bt = TBD mm',
+      cgDatum: 'CG = TBD mm',
     },
     componentAndRenderSlots: [
       {
         id: 'vis-1',
-        code: 'DWG 06-A',
-        title: 'Detailed Component View — Wing & Saddle Interface',
-        assetType: 'CAD DRAWING',
+        code: 'FOTO 06-A',
+        title: 'Sada dílů trupu, křídla a ocasních ploch na stole',
+        assetType: 'FOTOGRAFIE KOMPONENTU',
+        imageSrc: '/photos/10-komponenty-stul.jpg',
         aspectNote: '16:10',
-        description: 'Placeholder for exploded CAD detail of the wing-to-fuselage junction.',
+        description: 'Rozložené díly draku společně s posuvným měřítkem a ruční pilou.',
       },
       {
         id: 'vis-2',
-        code: 'DWG 06-B',
-        title: 'Detailed Component View — Empennage Assembly',
-        assetType: 'CAD DRAWING',
+        code: 'FOTO 06-B',
+        title: 'Detail opracovaného trupu s lícovacími kolíky',
+        assetType: 'FOTOGRAFIE KOMPONENTU',
+        imageSrc: '/photos/04-trup-detail.jpg',
         aspectNote: '16:10',
-        description: 'Placeholder for close-up CAD view of horizontal and vertical tail attachment.',
+        description: 'Tvarovaný balzový trup s otvory pro ustavovací kolíky křídla.',
       },
       {
         id: 'vis-3',
-        code: 'RND 06-C',
-        title: 'Studio Render — Completed Aircraft (Isometric)',
-        assetType: 'RENDER',
+        code: 'FOTO 06-C',
+        title: 'Porovnání vyřezaného trupu a dílenské sestavy',
+        assetType: 'FOTOGRAFIE Z DÍLNY',
+        imageSrc: '/photos/03-trup-a-listy.jpg',
         aspectNote: '16:10',
-        description: 'Placeholder for high-resolution 3D studio render of final production livery.',
+        description: 'Rozpracovaný trup vedle referenčního křídla a balzových polotovarů.',
       },
       {
         id: 'vis-4',
-        code: 'PHO 06-D',
-        title: 'Finished Prototype Photograph — Flightline',
-        assetType: 'FINISHED PHOTO',
-        aspectNote: '16:10',
-        description: 'Placeholder for photograph of the built prototype prior to competition launch.',
+        code: 'REND 06-D',
+        title: 'Finální vizualizace / fotografie dokončeného letounu',
+        assetType: 'FINÁLNÍ FOTOGRAFIE',
+        aspectNote: '16:10 // BUDE DOPLNĚNO',
+        description: 'Zástupný rámec pro finální studiový render nebo fotografii dokončeného letounu Bernoulli.',
       },
-    ] as PlaceholderMediaSlot[],
+    ] as MediaAssetSlot[],
   },
 
   flightPerformance: {
     sectionNumber: '07',
-    title: 'Flight Performance',
-    subtitle: 'Expected aerodynamic characteristics, stability assessment, testing protocol, and competition logs.',
+    title: 'Letové výkony',
+    subtitle: 'Plánované letové charakteristiky, stabilita, metodika testování a záznamy ze soutěže.',
     metrics: [
       {
-        code: 'PERF-01',
-        label: 'Flight Characteristics (Glide Ratio L/D)',
+        code: 'VYK-01',
+        label: 'Letové charakteristiky (Klouzavost L/D)',
         value: 'TBD',
-        unit: 'ratio',
-        method: 'To be measured via controlled indoor/outdoor glide slope tests.',
+        unit: 'poměr',
+        method: 'Bude stanoveno pomocí kontrolovaných klouzavých hodů v hale i venku.',
       },
       {
-        code: 'PERF-02',
-        label: 'Flight Stability (Static & Dynamic)',
+        code: 'VYK-02',
+        label: 'Letová stabilita (podélná a stranová)',
         value: 'TBD',
-        unit: 'qualitative / margin',
-        method: 'To be evaluated across launch perturbations and trim recovery.',
+        unit: 'hodnocení / zásoba',
+        method: 'Vyhodnocení návratu do rovnovážného kluzu po poruchách při vypuštění.',
       },
       {
-        code: 'PERF-03',
-        label: 'Flight Distance',
+        code: 'VYK-03',
+        label: 'Délka doletu',
         value: 'TBD',
-        unit: 'm / ft',
-        method: 'Measured horizontal ground track from calibrated launch point.',
+        unit: 'm',
+        method: 'Měřená horizontální dráha letu od místa vypuštění po první dotyk se zemí.',
       },
       {
-        code: 'PERF-04',
-        label: 'Flight Duration',
+        code: 'VYK-04',
+        label: 'Doba letu',
         value: 'TBD',
         unit: 's',
-        method: 'Timed airborne endurance from release to initial ground contact.',
+        method: 'Stopovaný čas od opuštění ruky po přistání.',
       },
     ] as FlightMetricItem[],
     testingMethodology:
-      'To be determined — structured test matrix covering initial hand-glide trim verification, incremental ballast adjustments, wind-compensated outdoor trials, and repeatability logging.',
+      'Bude upřesněno — postupný zkušební program zahrnující kontrolu vyvážení bezvětřím v hale, dolaďování těžiště pomocí přídavné zátěže a sérii opakovaných venkovních letů.',
     testResultsSummary:
-      'No flight tests conducted yet. Official test logs, launch angles, weather conditions, and recorded flight trajectories will be entered here upon prototype completion.',
+      'Letové zkoušky zatím neproběhly. Naměřené hodnoty doletu, času ve vzduchu, rychlosti větru a chování modelu budou doplněny po zahájení záletů.',
     competitionEvaluation:
-      'Performance evaluation during the university flight competition is pending. Final competition score, ranking, and post-flight engineering review notes will be recorded after event day.',
-    testLogColumns: ['TRIAL ID', 'DATE', 'CONFIGURATION', 'WIND (m/s)', 'DISTANCE (m)', 'DURATION (s)', 'NOTES'],
+      'Vyhodnocení výkonu v univerzitní letecké soutěži proběhne po soutěžním dni. Výsledné umístění, bodové hodnocení a technické poznatky budou zapsány sem.',
+    testLogColumns: ['ID POKUSU', 'DATUM', 'KONFIGURACE', 'VÍTR (m/s)', 'DOLET (m)', 'ČAS LETU (s)', 'POZNÁMKA'],
     testLogRows: [
-      ['T-001', 'TBD', 'Baseline Trim', 'TBD', 'TBD', 'TBD', 'Pending first prototype flight'],
-      ['T-002', 'TBD', 'CG Adjustment #1', 'TBD', 'TBD', 'TBD', 'Pending test execution'],
-      ['T-003', 'TBD', 'Competition Config', 'TBD', 'TBD', 'TBD', 'Pending competition evaluation'],
+      ['Z-001', 'TBD', 'Základní vyvážení', 'TBD', 'TBD', 'TBD', 'Čeká na dokončení prototypu'],
+      ['Z-002', 'TBD', 'Úprava těžiště #1', 'TBD', 'TBD', 'TBD', 'Čeká na realizaci'],
+      ['Z-003', 'TBD', 'Soutěžní konfigurace', 'TBD', 'TBD', 'TBD', 'Čeká na univerzitní soutěž'],
     ],
   },
 
   commercialProposal: {
     sectionNumber: '08',
-    title: 'Product & Commercial Proposal',
-    subtitle: 'Positioning the student engineering project as a structured, viable commercial offering.',
+    title: 'Produkt a obchodní nabídka',
+    subtitle: 'Koncepce letounu Bernoulli jako potenciálního komerčního a vzdělávacího produktu.',
     fields: [
       {
-        code: 'COM-01',
-        label: 'Product Value Proposition',
-        value: 'To be determined',
+        code: 'OBC-01',
+        label: 'Hodnota produktu pro zákazníka',
+        value: 'Bude upřesněno',
         detail:
-          'Core commercial benefit and engineering reliability positioning (e.g., precision-manufactured STEM learning platform or competition-grade airframe) to be finalized with project team.',
+          'Hlavní užitná hodnota (např. přesně vyrobená výuková stavebnice pro technické kroužky nebo soutěžní kluzák) bude definována po uzavření finálního návrhu.',
       },
       {
-        code: 'COM-02',
-        label: 'Target Audience',
-        value: 'To be determined',
+        code: 'OBC-02',
+        label: 'Cílová skupina',
+        value: 'Bude upřesněno',
         detail:
-          'Primary customer segments (e.g., university aerospace programs, secondary STEM educators, hobbyist flight clubs) to be defined.',
+          'Primární segmenty zákazníků (střední a vysoké školy, letecké kroužky, studenti a nadšenci do volných modelů) budou upřesněny.',
       },
       {
-        code: 'COM-03',
-        label: 'Competitive Advantages',
-        value: 'To be determined',
+        code: 'OBC-03',
+        label: 'Konkurenční výhody',
+        value: 'Bude upřesněno',
         detail:
-          'Key market differentiators compared to off-the-shelf foam or mass-market kits pending final performance and durability benchmarks.',
+          'Hlavní odlišnosti oproti běžným pěnovým modelům z hračkářství (aerodynamická přesnost, konstrukční opravitelnost, přírodní materiál) budou ověřeny.',
       },
     ] as CommercialField[],
     financialSummary: [
       {
         code: 'FIN-01',
-        label: 'Estimated Unit Material Cost',
-        value: 'TBD',
-        notes: 'Pending final bill of materials (BOM).',
+        label: 'Odhadované materiálové náklady na kus',
+        value: 'TBD Kč',
+        notes: 'Čeká na uzavření finálního kusovníku (BOM).',
       },
       {
         code: 'FIN-02',
-        label: 'Estimated Manufacturing & Assembly Cost',
-        value: 'TBD',
-        notes: 'Pending cycle time and tooling amortization estimates.',
+        label: 'Odhadované výrobní a montážní náklady',
+        value: 'TBD Kč',
+        notes: 'Čeká na vyhodnocení časové náročnosti výroby a přípravků.',
       },
       {
         code: 'FIN-03',
-        label: 'Total Estimated Unit Cost (COGS)',
-        value: 'TBD',
-        notes: 'Sum of BOM, labor, and packaging.',
+        label: 'Celkové odhadované náklady na kus',
+        value: 'TBD Kč',
+        notes: 'Součet materiálu, práce a balení.',
       },
       {
         code: 'FIN-04',
-        label: 'Proposed Retail / Batch Selling Price',
-        value: 'TBD',
-        notes: 'Pending target gross margin and batch volume analysis.',
+        label: 'Navrhovaná prodejní cena',
+        value: 'TBD Kč',
+        notes: 'Bude stanovena na základě cílové marže a velikosti série.',
       },
     ],
   },

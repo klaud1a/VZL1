@@ -1,9 +1,15 @@
 import React from 'react';
-import { AIRCRAFT_CONFIG } from '../../data/aircraftConfig';
+import { AIRCRAFT_CONFIG, MediaAssetSlot } from '../../data/aircraftConfig';
 import { SectionHeader } from '../ui/SectionHeader';
-import { MediaPlaceholder } from '../ui/MediaPlaceholder';
+import { MediaSlot } from '../ui/MediaSlot';
 
-export const ManufacturingSection: React.FC = () => {
+interface ManufacturingSectionProps {
+  onInspectImage: (slot: MediaAssetSlot) => void;
+}
+
+export const ManufacturingSection: React.FC<ManufacturingSectionProps> = ({
+  onInspectImage,
+}) => {
   const { manufacturingProcess } = AIRCRAFT_CONFIG;
 
   return (
@@ -13,7 +19,7 @@ export const ManufacturingSection: React.FC = () => {
           sectionNumber={manufacturingProcess.sectionNumber}
           title={manufacturingProcess.title}
           subtitle={manufacturingProcess.subtitle}
-          rightTag="SEQUENCE // 05 STAGES"
+          rightTag="POSTUP // 05 FÁZÍ"
         />
 
         {/* Numbered Sequential Manufacturing Steps */}
@@ -27,7 +33,7 @@ export const ManufacturingSection: React.FC = () => {
               <div className="lg:col-span-2 bg-surface-tint border-b lg:border-b-0 lg:border-r border-rule p-5 flex lg:flex-col items-center lg:items-start justify-between">
                 <div>
                   <div className="font-mono text-[10px] font-semibold text-steel uppercase tracking-wider">
-                    STAGE
+                    FÁZE
                   </div>
                   <div className="font-mono text-3xl font-bold text-navy tabular-nums mt-0.5">
                     {step.stepNumber}
@@ -53,7 +59,7 @@ export const ManufacturingSection: React.FC = () => {
                 <div className="mt-6 pt-4 border-t border-rule-subtle grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
                   <div>
                     <span className="block text-[10px] text-steel uppercase font-semibold">
-                      TOOLING &amp; EQUIPMENT
+                      NÁŘADÍ A VYBAVENÍ
                     </span>
                     <span className="text-navy font-medium mt-0.5 block">
                       {step.toolingAndEquipment}
@@ -61,7 +67,7 @@ export const ManufacturingSection: React.FC = () => {
                   </div>
                   <div>
                     <span className="block text-[10px] text-steel uppercase font-semibold">
-                      TOLERANCE TARGET
+                      CÍLOVÁ TOLERANCE
                     </span>
                     <span className="text-navy font-medium mt-0.5 block">
                       {step.toleranceTarget}
@@ -70,9 +76,13 @@ export const ManufacturingSection: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right Placeholder Media Frame */}
+              {/* Right Workshop Photo Frame */}
               <div className="lg:col-span-4 p-4 bg-surface">
-                <MediaPlaceholder slot={step.placeholderMedia} heightClass="h-40" />
+                <MediaSlot
+                  slot={step.media}
+                  heightClass="h-44"
+                  onInspectImage={onInspectImage}
+                />
               </div>
             </div>
           ))}

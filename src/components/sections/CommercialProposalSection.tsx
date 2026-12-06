@@ -12,7 +12,7 @@ export const CommercialProposalSection: React.FC = () => {
           sectionNumber={commercialProposal.sectionNumber}
           title={commercialProposal.title}
           subtitle={commercialProposal.subtitle}
-          rightTag="COMMERCIALIZATION // TBD"
+          rightTag="KOMERCIALIZACE // TBD"
         />
 
         {/* Market Positioning & Value Proposition Grid */}
@@ -43,18 +43,18 @@ export const CommercialProposalSection: React.FC = () => {
         <div className="border border-rule bg-white overflow-x-auto">
           <div className="px-4 py-2.5 border-b border-rule bg-surface-tint flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
             <span className="font-bold text-navy uppercase tracking-wider">
-              ESTIMATED MANUFACTURING COST &amp; PRICING SCHEDULE
+              ODHADOVANÉ VÝROBNÍ NÁKLADY A NAVRHOVANÁ CENA
             </span>
-            <span className="text-steel">CURRENCY: TBD</span>
+            <span className="text-steel">MĚNA: CZK (Kč)</span>
           </div>
 
           <table className="w-full text-left border-collapse min-w-[600px]">
             <thead>
               <tr className="border-b border-rule bg-surface font-mono text-[11px] font-bold text-navy uppercase tracking-wider">
-                <th className="py-3 px-4 border-r border-rule w-28">REF</th>
-                <th className="py-3 px-4 border-r border-rule w-72">COST / PRICING LINE ITEM</th>
-                <th className="py-3 px-4 border-r border-rule w-40">ESTIMATE</th>
-                <th className="py-3 px-4">BASIS / NOTES</th>
+                <th className="py-3 px-4 border-r border-rule w-28">KÓD</th>
+                <th className="py-3 px-4 border-r border-rule w-80">NÁKLADOVÁ / CENOVÁ POLOŽKA</th>
+                <th className="py-3 px-4 border-r border-rule w-40">ODHAD</th>
+                <th className="py-3 px-4">PODKLAD / POZNÁMKA</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-rule text-sm">

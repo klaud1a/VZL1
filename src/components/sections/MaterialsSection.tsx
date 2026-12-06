@@ -1,9 +1,13 @@
 import React from 'react';
-import { AIRCRAFT_CONFIG } from '../../data/aircraftConfig';
+import { AIRCRAFT_CONFIG, MediaAssetSlot } from '../../data/aircraftConfig';
 import { SectionHeader } from '../ui/SectionHeader';
-import { MediaPlaceholder } from '../ui/MediaPlaceholder';
+import { MediaSlot } from '../ui/MediaSlot';
 
-export const MaterialsSection: React.FC = () => {
+interface MaterialsSectionProps {
+  onInspectImage: (slot: MediaAssetSlot) => void;
+}
+
+export const MaterialsSection: React.FC<MaterialsSectionProps> = ({ onInspectImage }) => {
   const { materialsAndConstruction } = AIRCRAFT_CONFIG;
 
   return (
@@ -13,20 +17,20 @@ export const MaterialsSection: React.FC = () => {
           sectionNumber={materialsAndConstruction.sectionNumber}
           title={materialsAndConstruction.title}
           subtitle={materialsAndConstruction.subtitle}
-          rightTag="STRUCTURAL BOM // TBD"
+          rightTag="KUSOVNÍK A MATERIÁLY // TBD"
         />
 
         {/* Component Material Allocation Table */}
         <div className="border border-rule bg-white overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[760px]">
+          <table className="w-full text-left border-collapse min-w-[780px]">
             <thead>
               <tr className="border-b border-rule bg-surface font-mono text-[11px] font-bold text-navy uppercase tracking-wider">
                 <th className="py-3 px-4 border-r border-rule w-24">ID</th>
-                <th className="py-3 px-4 border-r border-rule w-52">AIRCRAFT COMPONENT</th>
-                <th className="py-3 px-4 border-r border-rule w-36">MATERIAL</th>
-                <th className="py-3 px-4 border-r border-rule">SELECTION RATIONALE</th>
-                <th className="py-3 px-4 border-r border-rule w-48">CONSTRUCTION METHOD</th>
-                <th className="py-3 px-4 w-52">PROPERTIES</th>
+                <th className="py-3 px-4 border-r border-rule w-52">ČÁST LETOUNU</th>
+                <th className="py-3 px-4 border-r border-rule w-52">MATERIÁL</th>
+                <th className="py-3 px-4 border-r border-rule">DŮVOD VOLBY</th>
+                <th className="py-3 px-4 border-r border-rule w-52">KONSTRUKČNÍ METODA</th>
+                <th className="py-3 px-4 w-48">VLASTNOSTI</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-rule text-sm">
@@ -60,7 +64,7 @@ export const MaterialsSection: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 border border-rule divide-y md:divide-y-0 md:divide-x divide-rule bg-surface">
           <div className="p-6">
             <div className="font-mono text-xs font-bold text-steel uppercase tracking-wider mb-2">
-              STRUCTURAL DESIGN &amp; CONSTRUCTION METHODS
+              KONSTRUKČNÍ ŘEŠENÍ A METODY VÝROBY
             </div>
             <p className="text-sm text-slate-700 leading-relaxed">
               {materialsAndConstruction.structuralNotes.designMethod}
@@ -68,7 +72,7 @@ export const MaterialsSection: React.FC = () => {
           </div>
           <div className="p-6">
             <div className="font-mono text-xs font-bold text-steel uppercase tracking-wider mb-2">
-              MATERIAL PROPERTIES &amp; ADVANTAGES
+              VLASTNOSTI MATERIÁLŮ A VÝHODY
             </div>
             <p className="text-sm text-slate-700 leading-relaxed">
               {materialsAndConstruction.structuralNotes.advantagesSummary}
@@ -76,14 +80,19 @@ export const MaterialsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Placeholders for Technical Drawings & Component Photographs */}
+        {/* Real Photos & CAD Drawing Placeholder */}
         <div>
           <div className="font-mono text-xs font-semibold text-navy uppercase tracking-wider mb-3">
-            COMPONENT PHOTOGRAPHS &amp; TECHNICAL DRAWINGS
+            FOTODOKUMENTACE MATERIÁLŮ A TECHNICKÉ VÝKRESY
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {materialsAndConstruction.mediaPlaceholders.map((slot) => (
-              <MediaPlaceholder key={slot.id} slot={slot} heightClass="h-60" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {materialsAndConstruction.mediaAssets.map((slot) => (
+              <MediaSlot
+                key={slot.id}
+                slot={slot}
+                heightClass="h-56"
+                onInspectImage={onInspectImage}
+              />
             ))}
           </div>
         </div>
