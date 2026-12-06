@@ -303,7 +303,7 @@ export const AIRCRAFT_CONFIG = {
         code: "FOTO 04-B",
         title: "Žebrovaná konstrukce křídla při lepení",
         assetType: "FOTOGRAFIE KOMPONENTU",
-        imageSrc: '${import.meta.env.BASE_URL}photos/06-lepeni-zeber.jpg',
+        imageSrc: `${import.meta.env.BASE_URL}photos/06-lepeni-zeber.jpg`,
         aspectNote: "DÍLNA // KONSTRUKCE KŘÍDLA",
         description:
           "Detail ručního ustavení a lepení balzových žeber na spodní plochu křídla.",
@@ -339,7 +339,7 @@ export const AIRCRAFT_CONFIG = {
           code: "VYR-FOTO-01",
           title: "Fáze 01 — Rozměřování polotovarů posuvným měřítkem",
           assetType: "FOTOGRAFIE Z DÍLNY",
-          imageSrc: "${import.meta.env.BASE_URL}photos/02-mereni-posuvkou.jpg",
+          imageSrc: `${import.meta.env.BASE_URL}photos/02-mereni-posuvkou.jpg`,
           aspectNote: "4:3",
           description: "Měření a rýsování rozměrů na balzové desky v dílně.",
         },
@@ -358,7 +358,7 @@ export const AIRCRAFT_CONFIG = {
           code: "VYR-FOTO-02",
           title: "Fáze 02 — Opracování a broušení přídě trupu",
           assetType: "FOTOGRAFIE Z DÍLNY",
-          imageSrc: "${import.meta.env.BASE_URL}photos/05-brouseni-prid.jpg",
+          imageSrc: `${import.meta.env.BASE_URL}photos/05-brouseni-prid.jpg`,
           aspectNote: "4:3",
           description:
             "Tvarování a zaoblení přídě trupu s důrazem na plynulý obtok.",
@@ -378,7 +378,7 @@ export const AIRCRAFT_CONFIG = {
           title: "Fáze 03 — Kompletace žeber na křídle",
           assetType: "FOTOGRAFIE Z DÍLNY",
           imageSrc:
-            "${import.meta.env.BASE_URL}photos/07-kridlo-zebra-celek.jpg",
+            "${import.meta.env.BASE_URL}photos/07-kridlo-zebra-celek.jpg`,
           aspectNote: "4:3",
           description:
             "Osazení pěti žeber podél rozpětí křídla vedle opracovaného trupu.",
@@ -397,7 +397,7 @@ export const AIRCRAFT_CONFIG = {
           code: "VYR-FOTO-04",
           title: "Fáze 04 — Broušení náběžné hrany křídla",
           assetType: "FOTOGRAFIE Z DÍLNY",
-          imageSrc: "${import.meta.env.BASE_URL}photos/08-brouseni-nabezka.jpg",
+          imageSrc: `${import.meta.env.BASE_URL}photos/08-brouseni-nabezka.jpg`,
           aspectNote: "4:3",
           description:
             "Ruční dobrušování profilu náběžné hrany v dílenském svěráku.",
@@ -416,7 +416,7 @@ export const AIRCRAFT_CONFIG = {
           code: "VYR-FOTO-05",
           title: "Fáze 05 — Zkušební sestavení křídla a ocasu na trupu",
           assetType: "FOTOGRAFIE Z DÍLNY",
-          imageSrc: "${import.meta.env.BASE_URL}photos/09-sestava-sverak.jpg",
+          imageSrc: `${import.meta.env.BASE_URL}photos/09-sestava-sverak.jpg`,
           aspectNote: "4:3",
           description:
             "Kontrola vzájemného ustavení trupu, křídla a ocasních ploch.",
@@ -446,7 +446,7 @@ export const AIRCRAFT_CONFIG = {
         code: "FOTO 06-A",
         title: "Sada dílů trupu, křídla a ocasních ploch na stole",
         assetType: "FOTOGRAFIE KOMPONENTU",
-        imageSrc: "${import.meta.env.BASE_URL}photos/10-komponenty-stul.jpg",
+        imageSrc: `${import.meta.env.BASE_URL}photos/10-komponenty-stul.jpg`,
         aspectNote: "16:10",
         description:
           "Rozložené díly draku společně s posuvným měřítkem a ruční pilou.",
@@ -456,7 +456,7 @@ export const AIRCRAFT_CONFIG = {
         code: "FOTO 06-B",
         title: "Detail opracovaného trupu s lícovacími kolíky",
         assetType: "FOTOGRAFIE KOMPONENTU",
-        imageSrc: "${import.meta.env.BASE_URL}photos/04-trup-detail.jpg",
+        imageSrc: `${import.meta.env.BASE_URL}photos/04-trup-detail.jpg`,
         aspectNote: "16:10",
         description:
           "Tvarovaný balzový trup s otvory pro ustavovací kolíky křídla.",
@@ -466,7 +466,7 @@ export const AIRCRAFT_CONFIG = {
         code: "FOTO 06-C",
         title: "Porovnání vyřezaného trupu a dílenské sestavy",
         assetType: "FOTOGRAFIE Z DÍLNY",
-        imageSrc: "${import.meta.env.BASE_URL}photos/03-trup-a-listy.jpg",
+        imageSrc: `${import.meta.env.BASE_URL}photos/03-trup-a-listy.jpg`,
         aspectNote: "16:10",
         description:
           "Rozpracovaný trup vedle referenčního křídla a balzových polotovarů.",
