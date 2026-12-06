@@ -293,7 +293,7 @@ export const AIRCRAFT_CONFIG = {
         code: "FOTO 04-A",
         title: "Výchozí balzové přířezy, lišty a překližková deska",
         assetType: "FOTOGRAFIE Z DÍLNY",
-        imageSrc: "${import.meta.env.BASE_URL}photos/01-material-balsa.jpg",
+        imageSrc: '${import.meta.env.BASE_URL}photos/01-material-balsa.jpg',
         aspectNote: "DÍLNA // PŘÍPRAVA POLOTOVARŮ",
         description:
           "Zásobní balzová prkénka, nosníkové lišty a deska připravená k rozměření a řezání.",
@@ -303,7 +303,7 @@ export const AIRCRAFT_CONFIG = {
         code: "FOTO 04-B",
         title: "Žebrovaná konstrukce křídla při lepení",
         assetType: "FOTOGRAFIE KOMPONENTU",
-        imageSrc: "${import.meta.env.BASE_URL}photos/06-lepeni-zeber.jpg",
+        imageSrc: '${import.meta.env.BASE_URL}photos/06-lepeni-zeber.jpg',
         aspectNote: "DÍLNA // KONSTRUKCE KŘÍDLA",
         description:
           "Detail ručního ustavení a lepení balzových žeber na spodní plochu křídla.",
