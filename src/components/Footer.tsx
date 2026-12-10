@@ -7,6 +7,11 @@ export const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 border-b border-rule pb-8">
           <div className="md:col-span-6 space-y-2">
+            <img
+              src={`${import.meta.env.BASE_URL}logo-lockedinmarni.png`}
+              alt="Locked iN Marni"
+              className="h-6 w-auto mb-1"
+            />
             <div className="font-mono text-xs font-bold uppercase tracking-wider text-steel">
               {AIRCRAFT_CONFIG.meta.institution}
             </div>

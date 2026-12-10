@@ -19,7 +19,7 @@ export const ManufacturingSection: React.FC<ManufacturingSectionProps> = ({
           sectionNumber={manufacturingProcess.sectionNumber}
           title={manufacturingProcess.title}
           subtitle={manufacturingProcess.subtitle}
-          rightTag="POSTUP // 05 FÁZÍ"
+          rightTag="POSTUP // 10 KROKŮ"
         />
 
         {/* Numbered Sequential Manufacturing Steps */}

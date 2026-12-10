@@ -22,9 +22,11 @@ export const Navbar: React.FC = () => {
           onClick={() => handleLinkClick('overview')}
           className="btn-util flex items-center gap-3 text-left focus-visible:outline-steel"
         >
-          <div className="w-7 h-7 border border-navy bg-navy text-white flex items-center justify-center font-mono text-xs font-bold">
-            B1
-          </div>
+          <img
+            src={`${import.meta.env.BASE_URL}logo-lockedinmarni.png`}
+            alt="Locked iN Marni"
+            className="h-7 w-auto"
+          />
           <div className="leading-none">
             <div className="font-mono text-xs font-bold text-navy tracking-wider uppercase">
               {AIRCRAFT_CONFIG.meta.projectCode}
