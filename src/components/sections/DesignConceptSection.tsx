@@ -12,7 +12,7 @@ export const DesignConceptSection: React.FC = () => {
           sectionNumber={designConcept.sectionNumber}
           title={designConcept.title}
           subtitle={designConcept.subtitle}
-          rightTag="KONCEPCE // ROZPRACOVÁNO"
+          rightTag="KONCEPCE"
         />
 
         {/* Strict Grid of Engineering Rationale Blocks */}

@@ -30,9 +30,6 @@ export const HeroSection: React.FC = () => {
                 {hero.headline}
               </h1>
 
-              <div className="mt-2 font-mono text-xs text-steel uppercase tracking-wider">
-                {hero.subDesignation}
-              </div>
 
               <p className="mt-5 text-base text-slate-700 leading-relaxed">
                 {hero.introduction}

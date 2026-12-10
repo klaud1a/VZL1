@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
-import { MediaAssetSlot } from '../../data/aircraftConfig';
+import type { MediaAssetSlot } from '../../data/aircraftConfig';
 
 interface ImageLightboxProps {
   asset: MediaAssetSlot | null;

@@ -5,12 +5,10 @@ import { DesignConceptSection } from './components/sections/DesignConceptSection
 import { TechnicalSpecsSection } from './components/sections/TechnicalSpecsSection';
 import { MaterialsSection } from './components/sections/MaterialsSection';
 import { ManufacturingSection } from './components/sections/ManufacturingSection';
-import { VisualizationSection } from './components/sections/VisualizationSection';
-import { FlightPerformanceSection } from './components/sections/FlightPerformanceSection';
 import { CommercialProposalSection } from './components/sections/CommercialProposalSection';
 import { Footer } from './components/Footer';
 import { ImageLightbox } from './components/ui/ImageLightbox';
-import { MediaAssetSlot } from './data/aircraftConfig';
+import type { MediaAssetSlot } from './data/aircraftConfig';
 
 export function App() {
   const [inspectedAsset, setInspectedAsset] = useState<MediaAssetSlot | null>(null);
@@ -25,8 +23,6 @@ export function App() {
         <TechnicalSpecsSection />
         <MaterialsSection onInspectImage={setInspectedAsset} />
         <ManufacturingSection onInspectImage={setInspectedAsset} />
-        <VisualizationSection onInspectImage={setInspectedAsset} />
-        <FlightPerformanceSection />
         <CommercialProposalSection />
       </main>
 

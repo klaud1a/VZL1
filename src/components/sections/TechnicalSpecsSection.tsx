@@ -12,7 +12,7 @@ export const TechnicalSpecsSection: React.FC = () => {
           sectionNumber={technicalSpecifications.sectionNumber}
           title={technicalSpecifications.title}
           subtitle={technicalSpecifications.subtitle}
-          rightTag={technicalSpecifications.statusNotice}
+          rightTag="TECHNICKÁ DATA // SI"
         />
 
         {/* Clean, Structured Technical Data Table */}

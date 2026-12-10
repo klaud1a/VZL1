@@ -1,6 +1,6 @@
 import React from 'react';
 import { Image as ImageIcon, FileCode2, Camera, PencilRuler, Maximize2 } from 'lucide-react';
-import { MediaAssetSlot } from '../../data/aircraftConfig';
+import type { MediaAssetSlot } from '../../data/aircraftConfig';
 
 interface MediaSlotProps {
   slot: MediaAssetSlot;

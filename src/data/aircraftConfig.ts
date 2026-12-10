@@ -1,11 +1,8 @@
 /**
  * CENTRALIZOVANÁ KONFIGURACE A TECHNICKÁ DATA LETOUNU BERNOULLI
  * -----------------------------------------------------------------------------
- * Všechny texty, metrické parametry, materiály, kroky výroby, letové testy,
- * fotografie z dílny a obchodní údaje jsou soustředěny v tomto souboru.
- *
- * Neuzavřené technické parametry jsou označeny zástupnými hodnotami „TBD“
- * nebo „Bude upřesněno“.
+ * Všechny texty, metrické parametry, materiály, kroky výroby, fotografie
+ * z dílny a obchodní údaje jsou soustředěny v tomto souboru.
  */
 
 export interface SpecRow {
@@ -77,10 +74,10 @@ export const AIRCRAFT_CONFIG = {
   meta: {
     projectCode: "BERNOULLI",
     aircraftName: "BERNOULLI",
-    modelDesignation: "VZL-1 // REV 0.1",
+    modelDesignation: "VZL-1",
     institution: "Univerzitní letecký inženýrský projekt",
-    documentStatus: "PŘEDBĚŽNÁ VÝVOJOVÁ DOKUMENTACE",
-    lastUpdated: "Bude upřesněno",
+    documentStatus: "TECHNICKÁ DOKUMENTACE",
+    lastUpdated: "Prosinec 2026",
     viewerModelPath: null as string | null, // Po exportu finálního modelu zadejte např. '/models/bernoulli.glb'
   },
 
@@ -90,24 +87,23 @@ export const AIRCRAFT_CONFIG = {
     { id: "specifications", num: "03", label: "Specifikace" },
     { id: "materials", num: "04", label: "Materiály" },
     { id: "manufacturing", num: "05", label: "Výroba" },
-    { id: "visualization", num: "06", label: "Vizualizace" },
-    { id: "performance", num: "07", label: "Výkony" },
-    { id: "commercial", num: "08", label: "Produkt" },
+    { id: "commercial", num: "06", label: "Produkt" },
   ],
 
   hero: {
     documentCode: "BERNOULLI",
     headline: "BERNOULLI",
     introduction:
-      "Studentský bezmotorový letoun navržený pro univerzitní leteckou soutěž a prezentaci konstrukční metodiky. Finální geometrie draku, skladba materiálů, hmotnostní bilance a letové výkony jsou předmětem probíhajícího vývoje a budou upřesněny po dokončení prototypu.",
+      "Studentský bezmotorový letoun navržený pro univerzitní leteckou soutěž a prezentaci konstrukční metodiky.",
     quickOverview: [
       { label: "KATEGORIE", value: "Házedlo" },
       { label: "ROZPĚTÍ KŘÍDEL", value: "1020 mm" },
+      { label: "DÉLKA", value: "610 mm" },
       { label: "HMOTNOST", value: "112 g" },
       { label: "STAV VÝVOJE", value: "HOTOVO" },
     ],
     viewerNote:
-      "Aktivní dočasná referenční geometrie. Struktura prohlížeče umožňuje přímé nahrazení finálním souborem .GLB / .GLTF.",
+      "Interaktivní 3D model házedla VZL1.",
   },
 
   designConcept: {
@@ -119,9 +115,9 @@ export const AIRCRAFT_CONFIG = {
       {
         code: "KN-01",
         title: "Typ a klasifikace letounu",
-        value: "Bude upřesněno",
+        value: "Házedlo",
         description:
-          "Přesná soutěžní kategorie a konfigurace draku (uspořádání nosné plochy a ocasních ploch) budou uzavřeny po dokončení srovnávací analýzy.",
+          "Ručně házený bezmotorový kluzák s klasickým uspořádáním: balzový trup, křídlo se vzepětím a T-ocasní plochy.",
       },
       {
         code: "KN-02",
@@ -131,25 +127,11 @@ export const AIRCRAFT_CONFIG = {
           "Návrh cílí na splnění pravidel univerzitní letové soutěže při současném ověření opakovatelné dílenské vyrobitelnosti pro potenciální výukové či hobby nasazení.",
       },
       {
-        code: "KN-03",
-        title: "Zdůvodnění konstrukčních voleb",
-        value: "Bude upřesněno",
-        description:
-          "Podrobná argumentace pro volbu profilu křídla, štíhlosti, tvaru trupu, ramene ocasních ploch a způsobu spojení dílů bude doplněna po zmrazení návrhu.",
-      },
-      {
-        code: "KN-04",
-        title: "Aerodynamické vlastnosti a principy",
-        value: "Bude upřesněno",
-        description:
-          "Provozní Reynoldsovo číslo, cílová klouzavost (L/D), polára křídla a rezervy statické i dynamické stability jsou předmětem výpočtů a zkoušek.",
-      },
-      {
         code: "KN-05",
         title: "Klíčové konstrukční prvky a výhody",
-        value: "Bude upřesněno",
+        value: "Balza",
         description:
-          "Hlavní funkční přednosti návrhu (např. žebrovaná konstrukce křídla, dovážení přídě, snadná opravitelnost v terénu a přesnost lícování) budou ověřeny na zkušebním kusu.",
+          "Žebrovaná konstrukce křídla, dovážení přídě, snadná opravitelnost v terénu a přesné lícování dílů.",
       },
     ] as ConceptBlock[],
   },
@@ -164,8 +146,8 @@ export const AIRCRAFT_CONFIG = {
         code: "SPEC-01",
         parameter: "Typ letounu",
         value: "Házedlo",
-        notes:
-          "Klasifikace a uspořádání draku budou stanoveny po finální kontrole návrhu.",
+        unit: "—",
+        notes: "Ručně házený bezmotorový kluzák.",
       },
       {
         code: "SPEC-02",
@@ -173,7 +155,7 @@ export const AIRCRAFT_CONFIG = {
         value: "1020",
         unit: "mm",
         notes:
-          "Celkové rozpětí od konce po konec křídla po optimalizaci štíhlosti.",
+          "Celkové rozpětí od konce po konec křídla.",
       },
       {
         code: "SPEC-03",
@@ -185,32 +167,17 @@ export const AIRCRAFT_CONFIG = {
       {
         code: "SPEC-05",
         parameter: "Hmotnost",
-        value: "112g",
+        value: "112",
         unit: "g",
         notes:
-          "Cílová vzletová hmotnost draku včetně lepidel a případné dovažovací zátěže.",
-      },
-      {
-        code: "SPEC-06",
-        parameter: "Nosná plocha křídla",
-        value: "1020",
-        unit: "cm² / dm²",
-        notes: "Referenční půdorysná plocha určující plošné zatížení křídla.",
+          "Vzletová hmotnost včetně lepidel a dovažovací zátěže.",
       },
       {
         code: "SPEC-07",
         parameter: "Konstrukční materiál",
         value: "Balza a překližka",
-        notes:
-          "Finální specifikace tlouštěk balzových prkének, žeber a lepidel bude potvrzena.",
-      },
-      {
-        code: "SPEC-08",
-        parameter: "Očekávané letové vlastnosti",
-        value: "Bude to letet",
         unit: "—",
-        notes:
-          "Očekávaná klouzavost (L/D), opadání (m/s) a pádová rychlost budou stanoveny.",
+        notes: "Balzová prkénka, lišty a žebra, překližka a disperzní lepidlo na dřevo.",
       },
     ] as SpecRow[],
   },
@@ -226,42 +193,46 @@ export const AIRCRAFT_CONFIG = {
         componentName: "Křídlo (nosná plocha)",
         material: "Balzové přířezy / žebra",
         selectionRationale:
-          "Bude upřesněno — volba nízké objemové hmotnosti při zachování ohybové tuhosti křídla.",
+          "Volba nízké objemové hmotnosti při zachování ohybové tuhosti křídla.",
         structuralMethod:
           "Žebrovaná konstrukce na spodním potahu (viz fotodokumentace z dílny)",
+        keyProperties: "—",
       },
       {
         componentId: "MAT-02",
         componentName: "Trup a příďová část",
         material: "Balza",
         selectionRationale:
-          "Bude upřesněno — odolnost přídě při dopadu a tvarová stálost ocasního nosníku.",
+          "Odolnost přídě při dopadu a tvarová stálost ocasního nosníku.",
         structuralMethod:
           "Tvarovaný profilový trup s kolíkovanými/lepenými spoji",
+        keyProperties: "—",
       },
       {
         componentId: "MAT-03",
         componentName: "Ocasní plochy (VOP a SOP)",
         material: "Balzové desky",
         selectionRationale:
-          "Bude upřesněno — minimalizace hmotnosti za těžištěm pro udržení podélné stability.",
+          "Minimalizace hmotnosti za těžištěm pro udržení podélné stability.",
         structuralMethod:
-          "Rovinné / profilované deskové plochy lícované k trupu",},
+          "Rovinné / profilované deskové plochy lícované k trupu",
+        keyProperties: "—",
+      },
       {
         componentId: "MAT-04",
         componentName: "Spojovací materiál a lepidla",
         material: "Disperzní lepidlo na dřevo",
         selectionRationale:
-          "Bude upřesněno — poměr pevnosti spoje, pružnosti při přistání a hmotnostního přírůstku.",
-        structuralMethod: "Bude upřesněno",
+          "Poměr pevnosti spoje, pružnosti při přistání a hmotnostního přírůstku.",
+        structuralMethod: "Lepené spoje",
         keyProperties: "Doba vytvrzení: 2 dny",
       },
     ] as MaterialComponentRow[],
     structuralNotes: {
       designMethod:
-        "Konstrukční řešení draku kombinuje tvarovaný trup a žebrovanou strukturu křídla pro přenos ohybového zatížení. Přesné dimenzování nosníků, úhel vzepětí a vyztužení spojů budou uzavřeny po vyhodnocení prototypu.",
+        "Konstrukční řešení draku kombinuje tvarovaný trup a žebrovanou strukturu křídla pro přenos ohybového zatížení.",
       advantagesSummary:
-        "Podrobné porovnání tuhosti vůči hmotnosti, nákladů na materiál a ekologické odbouratelnosti bude doplněno po finálním vážení dílů.",
+        "Balza nabízí velmi nízkou hmotnost při dostatečné tuhosti, snadno se opracovává ručním nářadím a poškozené díly lze rychle opravit nebo vyměnit.",
     },
     mediaAssets: [
       {
@@ -494,23 +465,23 @@ export const AIRCRAFT_CONFIG = {
       {
         code: "OBC-01",
         label: "Hodnota produktu pro zákazníka",
-        value: "Bude upřesněno",
+        value: "Stavebnice",
         detail:
-          "Hlavní užitná hodnota (např. přesně vyrobená výuková stavebnice pro technické kroužky nebo soutěžní kluzák) bude definována po uzavření finálního návrhu.",
+          "Přesně vyrobená výuková stavebnice házedla pro technické kroužky a začínající modeláře.",
       },
       {
         code: "OBC-02",
         label: "Cílová skupina",
-        value: "Bude upřesněno",
+        value: "Školy a kroužky",
         detail:
-          "Primární segmenty zákazníků (střední a vysoké školy, letecké kroužky, studenti a nadšenci do volných modelů) budou upřesněny.",
+          "Střední a vysoké školy, letecké kroužky, studenti a nadšenci do volných modelů.",
       },
       {
         code: "OBC-03",
         label: "Konkurenční výhody",
-        value: "Bude upřesněno",
+        value: "Balza místo pěny",
         detail:
-          "Hlavní odlišnosti oproti běžným pěnovým modelům z hračkářství (aerodynamická přesnost, konstrukční opravitelnost, přírodní materiál) budou ověřeny.",
+          "Oproti běžným pěnovým modelům z hračkářství nabízí aerodynamickou přesnost, opravitelnost a přírodní materiál.",
       },
     ] as CommercialField[],
     financialSummary: [
@@ -518,13 +489,13 @@ export const AIRCRAFT_CONFIG = {
         code: "FIN-01",
         label: "Odhadované materiálové náklady na kus",
         value: "500 Kč",
-        notes: "Čeká na uzavření finálního kusovníku (BOM).",
+        notes: "Balza, překližka, lepidlo a dovažovací zátěž.",
       },
       {
         code: "FIN-02",
         label: "Odhadované výrobní a montážní náklady",
         value: "1200 Kč",
-        notes: "Čeká na vyhodnocení časové náročnosti výroby a přípravků.",
+        notes: "Ruční výroba a montáž.",
       },
       {
         code: "FIN-03",
@@ -536,7 +507,7 @@ export const AIRCRAFT_CONFIG = {
         code: "FIN-04",
         label: "Navrhovaná prodejní cena",
         value: "2500 Kč",
-        notes: "Bude stanovena na základě cílové marže a velikosti série.",
+        notes: "Cena jednoho kusu stavebnice.",
       },
     ],
   },

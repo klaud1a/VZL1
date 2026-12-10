@@ -1,5 +1,6 @@
 import React from 'react';
-import { AIRCRAFT_CONFIG, MediaAssetSlot } from '../../data/aircraftConfig';
+import { AIRCRAFT_CONFIG } from '../../data/aircraftConfig';
+import type { MediaAssetSlot } from '../../data/aircraftConfig';
 import { SectionHeader } from '../ui/SectionHeader';
 import { MediaSlot } from '../ui/MediaSlot';
 

@@ -59,7 +59,7 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center gap-2">
           <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 border border-steel/40 bg-surface-tint font-mono text-[11px] text-steel uppercase tracking-wider">
             <span className="w-1.5 h-1.5 bg-datum" />
-            <span>VÝVOJ // SI METRIKA</span>
+            <span>SI METRIKA</span>
           </div>
 
           <button
