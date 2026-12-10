@@ -96,17 +96,15 @@ export const AIRCRAFT_CONFIG = {
   ],
 
   hero: {
-    documentCode: "DOK // BERNOULLI-SPEC-001",
+    documentCode: "BERNOULLI",
     headline: "BERNOULLI",
-    subDesignation: "Modelové označení: TBD // Ve vývoji",
     introduction:
       "Studentský bezmotorový letoun navržený pro univerzitní leteckou soutěž a prezentaci konstrukční metodiky. Finální geometrie draku, skladba materiálů, hmotnostní bilance a letové výkony jsou předmětem probíhajícího vývoje a budou upřesněny po dokončení prototypu.",
     quickOverview: [
-      { label: "KATEGORIE", value: "TBD" },
-      { label: "ROZPĚTÍ KŘÍDEL", value: "TBD mm" },
-      { label: "HMOTNOST", value: "TBD g" },
-      { label: "POHON", value: "TBD" },
-      { label: "STAV VÝVOJE", value: "PROTOTYP / DÍLNA" },
+      { label: "KATEGORIE", value: "Házedlo" },
+      { label: "ROZPĚTÍ KŘÍDEL", value: "1020 mm" },
+      { label: "HMOTNOST", value: "112 g" },
+      { label: "STAV VÝVOJE", value: "HOTOVO" },
     ],
     viewerNote:
       "Aktivní dočasná referenční geometrie. Struktura prohlížeče umožňuje přímé nahrazení finálním souborem .GLB / .GLTF.",
@@ -161,20 +159,18 @@ export const AIRCRAFT_CONFIG = {
     title: "Technické specifikace",
     subtitle:
       "Přehled základních rozměrových, hmotnostních a výkonových parametrů v metrické soustavě SI.",
-    statusNotice: "STAV: PŘEDBĚŽNÉ ÚDAJE // NEUZAVŘENÉ HODNOTY OZNAČENY TBD",
     rows: [
       {
         code: "SPEC-01",
         parameter: "Typ letounu",
-        value: "TBD",
-        unit: "—",
+        value: "Házedlo",
         notes:
           "Klasifikace a uspořádání draku budou stanoveny po finální kontrole návrhu.",
       },
       {
         code: "SPEC-02",
         parameter: "Rozpětí křídel",
-        value: "TBD",
+        value: "1020",
         unit: "mm",
         notes:
           "Celkové rozpětí od konce po konec křídla po optimalizaci štíhlosti.",
@@ -182,21 +178,14 @@ export const AIRCRAFT_CONFIG = {
       {
         code: "SPEC-03",
         parameter: "Celková délka",
-        value: "TBD",
+        value: "610",
         unit: "mm",
         notes: "Vzdálenost od špičky přídě po odtokovou hranu ocasních ploch.",
       },
       {
-        code: "SPEC-04",
-        parameter: "Celková výška",
-        value: "TBD",
-        unit: "mm",
-        notes: "Výška od spodního obrysu trupu po vrchol svislé ocasní plochy.",
-      },
-      {
         code: "SPEC-05",
         parameter: "Hmotnost",
-        value: "TBD",
+        value: "112g",
         unit: "g",
         notes:
           "Cílová vzletová hmotnost draku včetně lepidel a případné dovažovací zátěže.",
@@ -204,30 +193,21 @@ export const AIRCRAFT_CONFIG = {
       {
         code: "SPEC-06",
         parameter: "Nosná plocha křídla",
-        value: "TBD",
+        value: "1020",
         unit: "cm² / dm²",
         notes: "Referenční půdorysná plocha určující plošné zatížení křídla.",
       },
       {
         code: "SPEC-07",
         parameter: "Konstrukční materiál",
-        value: "Bude upřesněno (rozpracováno: balza / překližka)",
-        unit: "—",
+        value: "Balza a překližka",
         notes:
           "Finální specifikace tlouštěk balzových prkének, žeber a lepidel bude potvrzena.",
       },
       {
         code: "SPEC-08",
-        parameter: "Pohonný systém",
-        value: "TBD (pokud je relevantní)",
-        unit: "—",
-        notes:
-          "Bude upřesněno, zda půjde o čistě bezmotorový hod/katapult nebo poháněnou variantu.",
-      },
-      {
-        code: "SPEC-09",
         parameter: "Očekávané letové vlastnosti",
-        value: "TBD",
+        value: "Bude to letet",
         unit: "—",
         notes:
           "Očekávaná klouzavost (L/D), opadání (m/s) a pádová rychlost budou stanoveny.",
@@ -244,41 +224,37 @@ export const AIRCRAFT_CONFIG = {
       {
         componentId: "MAT-01",
         componentName: "Křídlo (nosná plocha)",
-        material: "Balzové přířezy / žebra (finální specifikace TBD)",
+        material: "Balzové přířezy / žebra",
         selectionRationale:
           "Bude upřesněno — volba nízké objemové hmotnosti při zachování ohybové tuhosti křídla.",
         structuralMethod:
           "Žebrovaná konstrukce na spodním potahu (viz fotodokumentace z dílny)",
-        keyProperties: "Hustota: TBD | Tloušťka prkénka: TBD mm",
       },
       {
         componentId: "MAT-02",
         componentName: "Trup a příďová část",
-        material: "Balza / dřevěné kolíky (finální specifikace TBD)",
+        material: "Balza",
         selectionRationale:
           "Bude upřesněno — odolnost přídě při dopadu a tvarová stálost ocasního nosníku.",
         structuralMethod:
           "Tvarovaný profilový trup s kolíkovanými/lepenými spoji",
-        keyProperties: "Tuhost nosníku: TBD | Hmotnost trupu: TBD g",
       },
       {
         componentId: "MAT-03",
         componentName: "Ocasní plochy (VOP a SOP)",
-        material: "Balzové desky (finální specifikace TBD)",
+        material: "Balzové desky",
         selectionRationale:
           "Bude upřesněno — minimalizace hmotnosti za těžištěm pro udržení podélné stability.",
         structuralMethod:
-          "Rovinné / profilované deskové plochy lícované k trupu",
-        keyProperties: "Odolnost proti kroucení: TBD | Tloušťka: TBD mm",
-      },
+          "Rovinné / profilované deskové plochy lícované k trupu",},
       {
         componentId: "MAT-04",
         componentName: "Spojovací materiál a lepidla",
-        material: "Disperzní lepidlo na dřevo / TBD",
+        material: "Disperzní lepidlo na dřevo",
         selectionRationale:
           "Bude upřesněno — poměr pevnosti spoje, pružnosti při přistání a hmotnostního přírůstku.",
         structuralMethod: "Bude upřesněno",
-        keyProperties: "Doba vytvrzení: TBD | Přírůstek hmotnosti: TBD g",
+        keyProperties: "Doba vytvrzení: 2 dny",
       },
     ] as MaterialComponentRow[],
     structuralNotes: {
@@ -307,15 +283,6 @@ export const AIRCRAFT_CONFIG = {
         aspectNote: "DÍLNA // KONSTRUKCE KŘÍDLA",
         description:
           "Detail ručního ustavení a lepení balzových žeber na spodní plochu křídla.",
-      },
-      {
-        id: "mat-drawing-1",
-        code: "VÝKR 04-C",
-        title: "Technický řez konstrukcí a spoji",
-        assetType: "CAD VÝKRES",
-        aspectNote: "16:10 // VEKTOROVÝ ŘEZ (TBD)",
-        description:
-          "Zástupný prostor pro finální CAD výkres uložení křídla, sedla a vnitřní struktury.",
       },
     ] as MediaAssetSlot[],
   },
@@ -518,170 +485,8 @@ export const AIRCRAFT_CONFIG = {
     ] as ManufacturingStepItem[],
   },
 
-  designAndVisualization: {
-    sectionNumber: "06",
-    title: "Design a vizualizace",
-    subtitle:
-      "Třípohledové ortogonální technické výkresy, detailní pohledy na díly a dokumentace prototypu.",
-    appearanceNotes:
-      "Celkové barevné schéma, povrchová úprava a finální grafické značení modelu Bernoulli jsou ve fázi řešení. Ortogonální projekce níže slouží jako referenční schéma do uzavření rozměrů.",
-    orthographicDimensions: {
-      wingspan: "B = TBD mm",
-      length: "L = TBD mm",
-      height: "H = TBD mm",
-      wingChord: "c = TBD mm",
-      tailSpan: "Bt = TBD mm",
-      cgDatum: "CG = TBD mm",
-    },
-    componentAndRenderSlots: [
-      {
-        id: "vis-1",
-        code: "FOTO 06-A",
-        title: "Sada dílů trupu, křídla a ocasních ploch na stole",
-        assetType: "FOTOGRAFIE KOMPONENTU",
-        imageSrc: `${import.meta.env.BASE_URL}photos/10-komponenty-stul.jpg`,
-        aspectNote: "16:10",
-        description:
-          "Rozložené díly draku společně s posuvným měřítkem a ruční pilou.",
-      },
-      {
-        id: "vis-2",
-        code: "FOTO 06-B",
-        title: "Detail opracovaného trupu s lícovacími kolíky",
-        assetType: "FOTOGRAFIE KOMPONENTU",
-        imageSrc: `${import.meta.env.BASE_URL}photos/04-trup-detail.jpg`,
-        aspectNote: "16:10",
-        description:
-          "Tvarovaný balzový trup s otvory pro ustavovací kolíky křídla.",
-      },
-      {
-        id: "vis-3",
-        code: "FOTO 06-C",
-        title: "Porovnání vyřezaného trupu a dílenské sestavy",
-        assetType: "FOTOGRAFIE Z DÍLNY",
-        imageSrc: `${import.meta.env.BASE_URL}photos/03-trup-a-listy.jpg`,
-        aspectNote: "16:10",
-        description:
-          "Rozpracovaný trup vedle referenčního křídla a balzových polotovarů.",
-      },
-      {
-        id: "vis-4",
-        code: "FOTO 06-D",
-        title: "Díly před finálním slepením",
-        assetType: "FOTOGRAFIE KOMPONENTU",
-        imageSrc: `${import.meta.env.BASE_URL}photos/hazedlo/bonus-dily-pred-slepenim.jpg`,
-        aspectNote: "16:10",
-        description:
-          "Vyřezaná žebra, trup a výztužné díly rozložené na dílenském stole před lepením.",
-      },
-      {
-        id: "vis-5",
-        code: "FOTO 06-E",
-        title: "Zkouška pevnosti a pružnosti křídla",
-        assetType: "FOTOGRAFIE KOMPONENTU",
-        imageSrc: `${import.meta.env.BASE_URL}photos/hazedlo/bonus-test-pevnosti-kridla.jpg`,
-        aspectNote: "16:10",
-        description:
-          "Ruční test ohybové tuhosti hotového křídla před montáží na trup.",
-      },
-      {
-        id: "vis-6",
-        code: "REND 06-F",
-        title: "Finální vizualizace / fotografie dokončeného letounu",
-        assetType: "FINÁLNÍ FOTOGRAFIE",
-        aspectNote: "16:10 // BUDE DOPLNĚNO",
-        description:
-          "Zástupný rámec pro finální studiový render nebo fotografii dokončeného letounu Bernoulli.",
-      },
-    ] as MediaAssetSlot[],
-  },
-
-  flightPerformance: {
-    sectionNumber: "07",
-    title: "Letové výkony",
-    subtitle:
-      "Plánované letové charakteristiky, stabilita, metodika testování a záznamy ze soutěže.",
-    metrics: [
-      {
-        code: "VYK-01",
-        label: "Letové charakteristiky (Klouzavost L/D)",
-        value: "TBD",
-        unit: "poměr",
-        method:
-          "Bude stanoveno pomocí kontrolovaných klouzavých hodů v hale i venku.",
-      },
-      {
-        code: "VYK-02",
-        label: "Letová stabilita (podélná a stranová)",
-        value: "TBD",
-        unit: "hodnocení / zásoba",
-        method:
-          "Vyhodnocení návratu do rovnovážného kluzu po poruchách při vypuštění.",
-      },
-      {
-        code: "VYK-03",
-        label: "Délka doletu",
-        value: "TBD",
-        unit: "m",
-        method:
-          "Měřená horizontální dráha letu od místa vypuštění po první dotyk se zemí.",
-      },
-      {
-        code: "VYK-04",
-        label: "Doba letu",
-        value: "TBD",
-        unit: "s",
-        method: "Stopovaný čas od opuštění ruky po přistání.",
-      },
-    ] as FlightMetricItem[],
-    testingMethodology:
-      "Bude upřesněno — postupný zkušební program zahrnující kontrolu vyvážení bezvětřím v hale, dolaďování těžiště pomocí přídavné zátěže a sérii opakovaných venkovních letů.",
-    testResultsSummary:
-      "Letové zkoušky zatím neproběhly. Naměřené hodnoty doletu, času ve vzduchu, rychlosti větru a chování modelu budou doplněny po zahájení záletů.",
-    competitionEvaluation:
-      "Vyhodnocení výkonu v univerzitní letecké soutěži proběhne po soutěžním dni. Výsledné umístění, bodové hodnocení a technické poznatky budou zapsány sem.",
-    testLogColumns: [
-      "ID POKUSU",
-      "DATUM",
-      "KONFIGURACE",
-      "VÍTR (m/s)",
-      "DOLET (m)",
-      "ČAS LETU (s)",
-      "POZNÁMKA",
-    ],
-    testLogRows: [
-      [
-        "Z-001",
-        "TBD",
-        "Základní vyvážení",
-        "TBD",
-        "TBD",
-        "TBD",
-        "Čeká na dokončení prototypu",
-      ],
-      [
-        "Z-002",
-        "TBD",
-        "Úprava těžiště #1",
-        "TBD",
-        "TBD",
-        "TBD",
-        "Čeká na realizaci",
-      ],
-      [
-        "Z-003",
-        "TBD",
-        "Soutěžní konfigurace",
-        "TBD",
-        "TBD",
-        "TBD",
-        "Čeká na univerzitní soutěž",
-      ],
-    ],
-  },
-
   commercialProposal: {
-    sectionNumber: "08",
+    sectionNumber: "06",
     title: "Produkt a obchodní nabídka",
     subtitle:
       "Koncepce letounu Bernoulli jako potenciálního komerčního a vzdělávacího produktu.",
@@ -712,25 +517,25 @@ export const AIRCRAFT_CONFIG = {
       {
         code: "FIN-01",
         label: "Odhadované materiálové náklady na kus",
-        value: "TBD Kč",
+        value: "500 Kč",
         notes: "Čeká na uzavření finálního kusovníku (BOM).",
       },
       {
         code: "FIN-02",
         label: "Odhadované výrobní a montážní náklady",
-        value: "TBD Kč",
+        value: "1200 Kč",
         notes: "Čeká na vyhodnocení časové náročnosti výroby a přípravků.",
       },
       {
         code: "FIN-03",
         label: "Celkové odhadované náklady na kus",
-        value: "TBD Kč",
+        value: "1700 Kč",
         notes: "Součet materiálu, práce a balení.",
       },
       {
         code: "FIN-04",
         label: "Navrhovaná prodejní cena",
-        value: "TBD Kč",
+        value: "2500 Kč",
         notes: "Bude stanovena na základě cílové marže a velikosti série.",
       },
     ],

@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
               LETOUN {AIRCRAFT_CONFIG.meta.aircraftName}
             </h3>
             <p className="text-sm text-slate-600 max-w-md leading-relaxed">
-              Technická dokumentace a produktová prezentace studentského letounu v metrických jednotkách (SI). Veškeré neuzavřené parametry jsou označeny jako TBD a spravovány v souboru{' '}
+              Technická dokumentace a produktová prezentace studentského letounu v metrických jednotkách (SI).
               <code className="font-mono text-xs bg-white px-1.5 py-0.5 border border-rule">
                 src/data/aircraftConfig.ts
               </code>.

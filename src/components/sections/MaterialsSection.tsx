@@ -17,7 +17,7 @@ export const MaterialsSection: React.FC<MaterialsSectionProps> = ({ onInspectIma
           sectionNumber={materialsAndConstruction.sectionNumber}
           title={materialsAndConstruction.title}
           subtitle={materialsAndConstruction.subtitle}
-          rightTag="KUSOVNÍK A MATERIÁLY // TBD"
+          rightTag="KUSOVNÍK A MATERIÁLY"
         />
 
         {/* Component Material Allocation Table */}

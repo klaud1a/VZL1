@@ -218,7 +218,7 @@ export const VisualizationSection: React.FC<VisualizationSectionProps> = ({ onIn
                   JEDNOTKY: METRICKÉ (mm) // PROJEKCE: ISO
                 </text>
                 <text x="10" y="54" fill="#23466e" fontSize="9" fontWeight="bold">
-                  STAV: REFERENČNÍ VÝKRES (TBD)
+                  STAV: REFERENČNÍ VÝKRES ()
                 </text>
               </g>
             </svg>

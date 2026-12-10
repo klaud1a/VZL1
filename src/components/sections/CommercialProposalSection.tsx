@@ -12,7 +12,7 @@ export const CommercialProposalSection: React.FC = () => {
           sectionNumber={commercialProposal.sectionNumber}
           title={commercialProposal.title}
           subtitle={commercialProposal.subtitle}
-          rightTag="KOMERCIALIZACE // TBD"
+          rightTag="KOMERCIALIZACE"
         />
 
         {/* Market Positioning & Value Proposition Grid */}
