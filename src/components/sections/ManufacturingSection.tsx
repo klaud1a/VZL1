@@ -57,7 +57,7 @@ export const ManufacturingSection: React.FC<ManufacturingSectionProps> = ({
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-rule-subtle grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
+                <div className={`mt-6 pt-4 border-t border-rule-subtle grid grid-cols-1 gap-4 font-mono text-xs ${step.toleranceTarget ? 'sm:grid-cols-2' : ''}`}>
                   <div>
                     <span className="block text-[10px] text-steel uppercase font-semibold">
                       NÁŘADÍ A VYBAVENÍ
@@ -66,14 +66,16 @@ export const ManufacturingSection: React.FC<ManufacturingSectionProps> = ({
                       {step.toolingAndEquipment}
                     </span>
                   </div>
-                  <div>
-                    <span className="block text-[10px] text-steel uppercase font-semibold">
-                      CÍLOVÁ TOLERANCE
-                    </span>
-                    <span className="text-navy font-medium mt-0.5 block">
-                      {step.toleranceTarget}
-                    </span>
-                  </div>
+                  {step.toleranceTarget && (
+                    <div>
+                      <span className="block text-[10px] text-steel uppercase font-semibold">
+                        CÍLOVÁ TOLERANCE
+                      </span>
+                      <span className="text-navy font-medium mt-0.5 block">
+                        {step.toleranceTarget}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -87,6 +89,18 @@ export const ManufacturingSection: React.FC<ManufacturingSectionProps> = ({
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Final Aircraft Photo */}
+        <div className="mt-10">
+          <div className="font-mono text-xs font-semibold text-navy uppercase tracking-wider mb-3">
+            VÝSLEDEK // HOTOVÉ HÁZEDLO
+          </div>
+          <MediaSlot
+            slot={manufacturingProcess.finalPhoto}
+            heightClass="aspect-[3/2]"
+            onInspectImage={onInspectImage}
+          />
         </div>
       </div>
     </section>

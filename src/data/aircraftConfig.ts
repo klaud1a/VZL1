@@ -51,7 +51,7 @@ export interface ManufacturingStepItem {
   status: string;
   summary: string;
   toolingAndEquipment: string;
-  toleranceTarget: string;
+  toleranceTarget?: string;
   media: MediaAssetSlot;
 }
 
@@ -271,7 +271,6 @@ export const AIRCRAFT_CONFIG = {
         summary:
           "Na stavbu bylo použito: 3× balzová deska 10×100 cm tl. 10 mm, 1× balzová deska 10×100 cm tl. 3 mm, 1× balzová deska 10×100 cm tl. 2 mm, 1× překližka tl. 1,5 mm, 1× smrkový nosník 5×5 mm délky 1 m a 2× dřívko od nanuku.",
         toolingAndEquipment: "Posuvné měřítko, pravítko",
-        toleranceTarget: "Dle dostupných tlouštěk desek",
         media: {
           id: "mfg-1",
           code: "VYR-FOTO-01",
@@ -328,7 +327,6 @@ export const AIRCRAFT_CONFIG = {
         summary:
           "Nejdříve jsou přilepena žebra na spodní straně křídla, po vytvrzení lepidla následuje odtoková hrana. Totéž se provede u uch házedla. Následně se pomocí brusného papíru doladí finální podoba.",
         toolingAndEquipment: "Disperzní lepidlo na dřevo, kolíčky/svorky, brusný papír",
-        toleranceTarget: "Rovinnost potahu dle oka",
         media: {
           id: "mfg-4",
           code: "VYR-FOTO-04",
@@ -454,6 +452,15 @@ export const AIRCRAFT_CONFIG = {
         },
       },
     ] as ManufacturingStepItem[],
+    finalPhoto: {
+      id: "mfg-final",
+      code: "FOTO 05-Z",
+      title: "Hotové házedlo Bernoulli v letu",
+      assetType: "FINÁLNÍ FOTOGRAFIE",
+      imageSrc: `${import.meta.env.BASE_URL}photos/hazedlo/finalni-let.jpg`,
+      aspectNote: "3:2",
+      description: "",
+    } as MediaAssetSlot,
   },
 
   commercialProposal: {
